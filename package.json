@@ -10,8 +10,8 @@
   "scripts": {
     "start": "node src/cli.js",
     "manage": "node src/manage-cli.js",
-    "check": "node --check src/cli.js && node --check src/manifest.js && node --check src/signed-install.js && node --check src/manage-cli.js && node --check public/app.js && node --check public/catalog-data.js && node --check public/catalog-model.mjs && node --check scripts/preview-server.cjs && node --check src/native-target.js",
-    "test": "node --test tests/manifest.test.js tests/signed-install.test.js tests/catalog-model.test.mjs tests/ui-theme.test.js tests/preview-server.test.js tests/native-target.test.js",
+    "check": "node --check src/cli.js && node --check src/manifest.js && node --check src/signed-install.js && node --check src/manage-cli.js && node --check public/app.js && node --check public/catalog-data.js && node --check public/catalog-model.mjs && node --check scripts/preview-server.cjs && node --check src/native-target.js && node --check src/tuna-verification.js",
+    "test": "node --test tests/manifest.test.js tests/signed-install.test.js tests/catalog-model.test.mjs tests/ui-theme.test.js tests/preview-server.test.js tests/native-target.test.js tests/tuna-verification.test.js",
     "preview": "node scripts/preview-server.cjs"
   },
   "engines": {
