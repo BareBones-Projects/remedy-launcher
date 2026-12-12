@@ -1,37 +1,44 @@
 openapi: 3.1.0
 info:
-  title: Remedy Launcher API
-  version: 0.10.3-alpha.1
-  description: A standalone launcher for all BareBones product downloads.
+  title: Remedy Launcher local API
+  version: 0.11.0-alpha.1
+  description: |
+    Local browser session only. Use the numeric loopback host. No CORS.
+    POST requests must use the exact local Origin and X-Remedy-Session header.
+    Send no request body. A service instance accepts 60 authenticated writes per minute.
+    Session tokens, queue and temporary files expire on normal service shutdown.
+    Managed versions remain until removed explicitly.
 servers:
-  - url: http://localhost:4173/api
-    description: Local prototype endpoint.
-  - url: https://launcher.example.invalid/api/v1
-    description: Placeholder; configure the production host before use.
+  - url: http://127.0.0.1:8765/api/v1
 paths:
   /health:
     get:
       operationId: getHealth
-      summary: Check API availability
       responses:
         '200':
-          description: Service status
+          description: Running version and target, independent of package availability.
           content:
             application/json:
               schema:
                 type: object
-                required: [ok, service, version]
+                required: [ok, service, version, platform]
                 properties:
-                  ok: { type: boolean }
-                  service: { type: string, const: remedy-launcher-api }
+                  ok: { const: true }
+                  service: { const: remedy-launcher-api }
                   version: { type: string }
+                  platform:
+                    type: object
+                    required: [os, arch, format]
+                    properties:
+                      os: { enum: [windows, macos, linux] }
+                      arch: { enum: [x64, arm64] }
+                      format: { enum: [.deb, .rpm, .pkg.tar.zst, .dmg, null] }
   /repositories:
     get:
       operationId: listRepositories
-      summary: List approved software repositories
       responses:
         '200':
-          description: Repository catalog
+          description: Catalog of repository links.
           content:
             application/json:
               schema:
@@ -42,59 +49,156 @@ paths:
                     type: array
                     items:
                       type: object
-                      required: [id, name, owner, status, description]
+                      required: [id, name, owner, status, description, url]
                       properties:
                         id: { type: string }
                         name: { type: string }
-                        owner: { type: string }
-                        status: { type: string, enum: [stable, preview, disabled] }
+                        owner: { const: BareBones-Projects }
+                        status: { const: preview }
                         description: { type: string }
+                        url: { type: string, format: uri }
   /auth/providers:
     get:
       operationId: listAuthProviders
-      summary: Report configured sign-in providers
       responses:
         '200':
-          description: Provider configuration state; never contains credentials
+          description: Sign-in is disabled.
           content:
             application/json:
               schema:
                 type: object
                 required: [providers, configured]
                 properties:
-                  providers:
-                    type: array
-                    items: { type: string, enum: [google, facebook, microsoft, github, x] }
-                  configured:
-                    type: array
-                    items: { type: string }
-  /support/tickets:
-    post:
-      operationId: createSupportTicket
-      summary: Submit a support request
-      description: Requires a connected ticket backend, abuse controls, and retention policy before production use.
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              type: object
-              additionalProperties: false
-              required: [subject, message]
-              properties:
-                subject: { type: string, minLength: 1, maxLength: 120 }
-                message: { type: string, minLength: 1, maxLength: 10000 }
+                  providers: { type: array, maxItems: 0 }
+                  configured: { type: array, maxItems: 0 }
+  /session:
+    get:
+      operationId: getSession
       responses:
-        '201':
-          description: Ticket created
+        '200':
+          description: In-memory token for the local browser.
           content:
             application/json:
               schema:
                 type: object
-                required: [id, status]
+                required: [token]
                 properties:
-                  id: { type: string }
-                  status: { type: string, enum: [open] }
-        '400': { description: Invalid request body }
-        '429': { description: Rate limit exceeded }
-        '501': { description: Ticket backend is not configured }
+                  token: { type: string, pattern: '^[0-9a-f]{64}$' }
+        '403': { $ref: '#/components/responses/Error' }
+  /downloads:
+    get:
+      operationId: listDownloads
+      responses:
+        '200': { $ref: '#/components/responses/Queue' }
+  /downloads/{id}/file:
+    parameters:
+      - { $ref: '#/components/parameters/Id' }
+    get:
+      operationId: saveVerifiedFile
+      responses:
+        '200':
+          description: Prepared file served as an attachment.
+          content:
+            application/octet-stream: {}
+        '409': { $ref: '#/components/responses/Error' }
+  /downloads/{id}/{action}:
+    parameters:
+      - { $ref: '#/components/parameters/Id' }
+      - in: path
+        name: action
+        required: true
+        schema: { enum: [start, pause, resume, cancel, retry, install] }
+    post:
+      operationId: controlDownload
+      description: |
+        Install applies to a ready managed release only. Require a separate
+        confirmation for this action. No URLs or file paths are accepted.
+      security:
+        - LocalSession: []
+      parameters:
+        - in: header
+          name: X-Remedy-Consent
+          description: Required only for install.
+          schema: { const: install }
+      responses:
+        '200': { $ref: '#/components/responses/Installation' }
+        '202': { $ref: '#/components/responses/Queue' }
+        '400': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+        '409': { $ref: '#/components/responses/Error' }
+        '429': { $ref: '#/components/responses/Error' }
+  /installation:
+    get:
+      operationId: getInstallation
+      responses:
+        '200': { $ref: '#/components/responses/Installation' }
+        '409': { $ref: '#/components/responses/Error' }
+  /support/tickets:
+    post:
+      operationId: supportUnavailable
+      description: Reserved. The UI saves a local draft. No content is stored or forwarded.
+      security:
+        - LocalSession: []
+      responses:
+        '403': { $ref: '#/components/responses/Error' }
+        '429': { $ref: '#/components/responses/Error' }
+        '501': { $ref: '#/components/responses/Error' }
+components:
+  securitySchemes:
+    LocalSession:
+      type: apiKey
+      in: header
+      name: X-Remedy-Session
+  parameters:
+    Id:
+      in: path
+      name: id
+      required: true
+      schema: { enum: [catalog, guide, api, release] }
+  responses:
+    Installation:
+      description: User-scoped active and previous version keys.
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [active, previous]
+            properties:
+              active: { type: [string, 'null'] }
+              previous: { type: [string, 'null'] }
+    Error:
+      description: Request rejected or operation unavailable.
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [error]
+            properties:
+              error: { type: string }
+    Queue:
+      description: Current session transfers with actual bytes received.
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [items]
+            properties:
+              items:
+                type: array
+                items:
+                  type: object
+                  required: [id, file, kind, status, received, size, sha256, error]
+                  properties:
+                    id: { enum: [catalog, guide, api, release] }
+                    file: { type: string }
+                    kind: { enum: [reference, managed] }
+                    status: { enum: [available, queued, downloading, paused, stopping, cancelled, verifying, ready, failed] }
+                    received: { type: integer, minimum: 0 }
+                    size: { type: integer, minimum: 1 }
+                    sha256: { type: string, pattern: '^[a-f0-9]{64}$' }
+                    error: { type: [string, 'null'] }
+                    version: { type: string }
+                    channel: { enum: [stable, beta, nightly] }
+                    platform: { enum: [windows, macos, linux] }
+                    arch: { enum: [x64, arm64] }

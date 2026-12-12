@@ -3,7 +3,7 @@ export const GROUPS=['Browse & Extensions','BareBones Tools & Services','BareBon
 const metadata={
 home:['Featured projects','BAREBONES ECOSYSTEM','Explore project repositories. No verified native install or automatic update is available in this preview.'],
 library:['Project library','FULL DIRECTORY','All cards are repository links, not verified installers.'],
-updates:['Updates','RELEASE CENTER','Automatic updates are unavailable. Inspect official releases manually.'],
+updates:['Download manager','RELEASE CENTER','Prepare files, check their SHA-256 and save a copy. Automatic updates are unavailable.'],
 repositories:['Repositories','SOURCE DIRECTORY','Repository cards open their GitHub project pages.'],
 extensions:['Extensions & plugins','EXTENSIONS','Installation is not implemented in this preview.'],
 tools:['BareBones tools','TOOLS & SERVICES','Browse tools on their official repositories.'],

@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090a0a">
+<meta name="description" content="Explore Remedy Launcher, browse BareBones projects, and learn how to manage downloads and install the local alpha.">
+<title>Remedy Launcher — BAREBONES PROJECTS®</title>
+<link rel="icon" href="__MARK__">
+<style>
+:root{color-scheme:dark;--lime:#bcff00;--ink:#090a0a;--fg:#f6f7f3;--grey:#adb2ae;--line:#2c2f2e;--mono:ui-monospace,"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ink);color:var(--fg);font:16px/1.55 Inter,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{color:#000;background:var(--lime)}
+a{text-decoration:none;color:inherit}
+a:hover,summary:hover{color:var(--lime)}
+button,input{font:inherit;color:inherit}
+button,summary{cursor:pointer}
+:focus-visible{outline:2px solid var(--lime);outline-offset:4px}
+p,h1,h2,h3{margin:0}
+p{color:var(--grey)}
+main,header,footer{width:min(89%,1390px);margin:auto}
+header,nav,.wordmark,.buttons,.top,.bar,.chapter,footer,.tile,.sites{display:flex;align-items:center}
+header{height:88px;justify-content:space-between;position:relative;z-index:3;border-bottom:1px solid var(--line)}
+.wordmark{gap:14px;font-weight:800;letter-spacing:-.045em;font-size:17px}
+.wordmark img{width:33px;height:auto}
+.wordmark sup{font:11px var(--mono);vertical-align:top;position:relative;top:1px}
+nav{gap:clamp(20px,3.6vw,62px);font-size:14px;color:#d0d4d0}
+nav a:last-child{display:inline-flex;align-items:center;gap:12px;color:var(--fg);padding:9px 17px;border:1px solid #454944;border-radius:7px}
+nav a:last-child:hover{border-color:var(--lime);color:var(--lime)}
+.arrow{display:inline-block;font-size:1.15em;line-height:1;font-family:Arial,sans-serif;font-weight:400}
+.hero{position:relative;min-height:clamp(580px,48vw,760px);display:grid;align-items:center;isolation:isolate}
+.art{position:absolute;width:57%;aspect-ratio:1;right:-3%;top:50%;transform:translateY(-50%);display:grid;place-items:center;z-index:-1;pointer-events:none}
+.art canvas{position:absolute;inset:0;width:100%;height:100%}
+.art img{width:26%;height:auto;z-index:1}
+.intro{width:50%;padding:60px 0}
+.tag,.kicker,.window-tag,.micro{font:11px/1.4 var(--mono);letter-spacing:.105em;text-transform:uppercase}
+.tag,.kicker{color:var(--lime);display:flex;align-items:center;gap:12px}
+.tag:before{content:"";width:7px;height:7px;background:var(--lime);border-radius:50%;box-shadow:0 0 12px #bcff0066}
+h1{font-size:clamp(77px,8.8vw,147px);font-weight:650;letter-spacing:-.084em;line-height:.89;margin:30px 0 29px -.054em}
+h1 span{display:block;color:#a8ada3}
+.intro p{max-width:440px;font-size:clamp(17px,1.35vw,21px);letter-spacing:-.016em;color:#bec2be;line-height:1.5}
+.buttons{gap:26px;margin-top:36px;flex-wrap:wrap;font-size:15px;font-weight:600}
+.primary{background:var(--lime);border-radius:7px;color:#090a0a;display:inline-flex;align-items:center;gap:28px;justify-content:center;padding:15px 23px;font-weight:700;white-space:nowrap;border:0}
+.primary:hover{background:#d0ff4c;color:#000}
+.secondary{display:flex;align-items:center;gap:11px}
+.chapter{gap:20px;color:#969e98;letter-spacing:.13em;text-transform:uppercase;font:11px var(--mono)}
+.chapter:after{content:"";height:1px;flex:1;background:var(--line)}
+.chapter:before{content:"";width:6px;height:6px;background:var(--lime);transform:rotate(45deg)}
+section[id]{scroll-margin-top:28px}
+.split{padding:62px 0 100px;display:grid;grid-template-columns:.91fr 1.09fr;gap:8%;align-items:center}
+h2{font-size:clamp(36px,4.2vw,69px);line-height:1.04;letter-spacing:-.066em;font-weight:600;margin-bottom:30px}
+.feature{display:grid;grid-template-columns:40px 1fr 24px;align-items:center;width:100%;gap:2px;background:none;border:0;padding:22px 0;border-top:1px solid var(--line);text-align:left;font-size:clamp(18px,1.65vw,26px);letter-spacing:-.034em;color:#a8ada3}
+.feature span:first-child{font:12px var(--mono);color:#939b92}
+.feature span:last-child{text-align:right}
+.feature[aria-pressed="true"],.feature:hover{color:var(--fg)}
+.feature[aria-pressed="true"] span{color:var(--lime)}
+.feature[aria-pressed="true"] span:last-child{transform:rotate(45deg)}
+.feature-copy{padding:0 14px 23px 42px;max-width:480px;line-height:1.55;font-size:15px}
+.window{background:linear-gradient(140deg,#101e2c,#060e18 72%);border:1px solid #34485b;border-radius:18px;box-shadow:0 28px 65px #0005;min-width:0;overflow:hidden}
+.bar,.top{justify-content:space-between;gap:15px}
+.bar{padding:17px 23px;border-bottom:1px solid #293b4b;background:#0b1520;font-size:13px;font-weight:600}
+.bar div{display:flex;gap:11px;align-items:center}
+.bar img{width:23px}
+.window-tag{font-size:10px;color:#95bde4}
+.demo{padding:26px;min-height:363px}
+.demo input{background:#071323;border:1px solid #315472;padding:13px 16px;border-radius:8px;width:100%;font-size:15px;margin-bottom:14px}
+.demo input::placeholder{color:#99b6cb}
+#matches{height:244px;overflow:auto;scrollbar-width:thin;scrollbar-color:#365a77 #08121f}
+.tile{gap:14px;border-bottom:1px solid #20374a;padding:13px 6px}
+.tile:hover{background:#132d47;color:#b5dcff}
+.tile b{width:40px;height:40px;display:grid;place-items:center;background:linear-gradient(135deg,#1378dc,#143662);border-radius:10px;font:600 14px var(--mono);flex:none}
+.tile:nth-child(3n+2) b{background:linear-gradient(135deg,#8052d0,#332b7a)}
+.tile:nth-child(3n+3) b{background:linear-gradient(135deg,#158f9d,#103a62)}
+.tile span{margin-left:auto;padding-right:8px}
+.tile strong{font-size:14px;line-height:1.3}
+.tile small{display:block;color:#a4c2dc;font-weight:400;margin-top:3px}
+.demo h3{font-size:25px;letter-spacing:-.04em;margin:10px 0}
+.demo p{color:#acc4da;max-width:410px}
+.demo .primary{background:#1784df;color:white;font-size:14px;margin-top:24px}
+.demo li{padding:10px 0;border-bottom:1px solid #2d485e;color:#cfddf1}
+.demo code{color:#b4e0ff}
+.top{padding:15px 23px;background:#0c2034;color:#adcae3;font-size:12px}
+.top a{color:#82cfff}
+pre{max-width:100%;white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.8 var(--mono);color:#e4ebda;margin:18px 0}
+.snippet{border:1px solid #333734;border-radius:12px;background:#111412;padding:22px 26px;min-width:0}
+.snippet button{color:var(--lime);font:12px var(--mono);border:0;background:none;padding:5px}
+.snippet button:hover{text-decoration:underline}
+.snippet p,.caption{font-size:14px}
+.snippet a,#support a,.copy a{border-bottom:1px solid #899085}
+.copy p+p{margin-top:18px}
+#support .split{align-items:start}
+details{border-top:1px solid var(--line);padding:19px 0}
+details:last-child{border-bottom:1px solid var(--line)}
+details p{font-size:15px;margin:12px 24px 0 0}
+summary{font-weight:500;letter-spacing:-.014em;font-size:18px;display:flex;justify-content:space-between;gap:20px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font:22px var(--mono);color:var(--lime)}
+details[open] summary:after{content:"−"}
+footer{padding:32px 0 44px;border-top:1px solid var(--line);justify-content:space-between;gap:6%;align-items:start}
+footer p{max-width:620px;font-size:12px;line-height:1.7}
+footer .micro{margin-top:8px}
+.sites{gap:24px;margin-top:25px;flex-wrap:wrap;font-size:14px}
+[hidden]{display:none!important}
+@media(min-width:801px) and (max-width:1030px){.hero{min-height:535px}.split{gap:5%}.intro p{font-size:16px}.buttons{gap:17px;font-size:14px}.primary{gap:14px;padding:13px 16px}}
+@media(max-width:800px){
+ main,header,footer{width:90%}header{height:74px}.wordmark{font-size:15px;gap:10px}.wordmark img{width:27px}nav{gap:20px;font-size:13px}nav a:last-child{border:0;padding:0}
+ .hero{display:flex;flex-direction:column;align-items:start;min-height:0}.intro{width:100%;padding:54px 0 0}h1{font-size:clamp(62px,14vw,100px);margin:24px 0}
+ .hero .art{position:relative;width:min(100%,505px);align-self:center;top:auto;right:0;transform:none;margin:-2% auto 2%}
+ .split{grid-template-columns:100%;gap:32px;padding:40px 0 68px}.feature-copy{padding-left:41px}.demo{padding:19px}.bar,.top{padding:15px}
+ footer{display:grid;gap:20px}.buttons{margin-top:27px;gap:18px;font-size:14px}.primary{padding:13px 17px;gap:18px}
+}
+@media(max-width:560px){nav a:first-child,nav a:last-child{display:none}.wordmark{font-size:14px}.tag,.kicker{font-size:10px}.wordmark img{width:22px}.window-tag{font-size:9px}.snippet{padding:17px}.tile{gap:11px}.tile b{width:32px;height:34px;font-size:12px}.intro p{font-size:16px}.buttons{gap:13px}.buttons .primary{gap:11px}header{gap:8px}nav{gap:12px}.secondary{font-size:13px}.art{max-width:400px}h1{font-size:17.8vw}.feature{padding:18px 0}}
+@media(max-width:370px){nav a:nth-child(2){display:none}.buttons{font-size:13px}.buttons .primary{padding:12px}.wordmark{font-size:13px}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}a,button{transition:background-color .18s,color .18s}}
+</style>
+</head>
+<body>
+<header>
+ <a class="wordmark" href="#overview"><img src="__MARK__" alt=""><span>BAREBONES PROJECTS<sup>®</sup></span></a>
+ <nav aria-label="Remedy"><a href="#features">Features</a><a href="#install">Install</a><a href="#support">Support</a><a href="https://github.com/BareBones-Projects/remedy-launcher">GitHub <span class="arrow">↗</span></a></nav>
+</header>
+<main>
+ <section class="hero" id="overview">
+  <div class="intro">
+   <div class="tag">Local alpha &nbsp; / &nbsp; v__VERSION__</div>
+   <h1>Remedy<span>Launcher</span></h1>
+   <p>Find BareBones tools, manage downloads and check signed releases from one place on your computer.</p>
+   <div class="buttons"><a class="primary" href="#install">Get started <span class="arrow">↓</span></a><a class="secondary" href="#features">Explore features <span class="arrow">↘</span></a></div>
+  </div>
+  <div class="art" aria-hidden="true"><canvas></canvas><img alt="" src="__MARK__"></div>
+ </section>
+ <section id="features">
+  <div class="chapter">01 &nbsp; / &nbsp; Features</div>
+  <div class="split">
+   <div>
+    <h2>Inside Remedy</h2>
+    <button class="feature" aria-pressed="true" aria-controls="browse"><span>01</span>Search the catalog<span>↗</span></button>
+    <p class="feature-copy">Look up a browser, creative tool, plugin or theme. Each result opens its project on GitHub.</p>
+    <button class="feature" aria-pressed="false" aria-controls="download"><span>02</span>Manage downloads<span>↗</span></button>
+    <p class="feature-copy" hidden>Queue files, pause a transfer, resume or retry it. The local launcher checks the size and SHA-256 before you save a copy.</p>
+    <button class="feature" aria-pressed="false" aria-controls="stage"><span>03</span>Review a release<span>↗</span></button>
+    <p class="feature-copy" hidden>Use a signed manifest and an independently trusted public key. Remedy checks the target computer and waits for you to approve staging.</p>
+   </div>
+   <div class="window">
+    <div class="bar"><div><img alt="" src="__MARK__">Remedy Launcher</div><span class="window-tag">Web preview</span></div>
+    <div class="demo" id="browse">
+     <input type="search" id="search" placeholder="Search projects, tools and themes" aria-label="Search projects">
+     <div id="matches"></div>
+    </div>
+    <div class="demo" id="download" hidden>
+     <div class="window-tag">Offline reference</div><h3>Project catalog</h3>
+     <p>Take the project list with you as a JSON file. This export is generated in your browser. The full queue runs in the local launcher.</p>
+     <button class="primary" id="export">Save catalog <span class="arrow">↓</span></button>
+    </div>
+    <div class="demo" id="stage" hidden>
+     <div class="window-tag">Managed installation</div><h3>What gets checked?</h3>
+     <ol><li>Ed25519 signature and product name</li><li>System, processor and release channel</li><li>Expected file size and SHA-256</li></ol>
+     <p>Approved files stay in your user folder. Remedy never runs the package for you.</p>
+    </div>
+    <div class="top"><span role="status" id="count"></span><a href="#install">Run locally ↘</a></div>
+   </div>
+  </div>
+ </section>
+ <section id="install">
+  <div class="chapter">02 &nbsp; / &nbsp; Installation</div>
+  <div class="split">
+   <div class="copy">
+    <h2>Run it locally</h2>
+    <p>Start with the source build. You’ll need Git, Node.js 22 or 24, and npm. Run the checks in a terminal, then open the address the launcher prints.</p>
+    <p class="caption">The alpha runs on Linux, macOS and Windows through Node.js. Native packages are still in development.</p>
+   </div>
+   <div class="snippet">
+    <div class="bar-plain" style="display:flex;align-items:center;justify-content:space-between"><span class="micro">Terminal</span><button id="copy">Copy commands</button></div>
+    <pre id="commands">git clone --branch feature/remedy-downloads-0.11 https://github.com/BareBones-Projects/remedy-launcher.git
+cd remedy-launcher
+npm run check
+npm test
+npm run preview</pre>
+    <p>Open <code>http://127.0.0.1:8765/</code> on the same computer. Stop the service with Ctrl+C.</p>
+   </div>
+  </div>
+ </section>
+ <section id="support">
+  <div class="chapter">03 &nbsp; / &nbsp; Support</div>
+  <div class="split">
+   <div><h2>Get help</h2><p>Include your operating system, launcher version and the steps that led to the problem. Remove private paths, keys and tokens.</p>
+    <div class="sites"><a href="https://github.com/BareBones-Projects/remedy-launcher/issues/new">Open an issue ↗</a><a href="https://github.com/BareBones-Projects/remedy-launcher/security/policy">Security policy ↗</a></div></div>
+   <div>
+    <details open><summary>Where are my downloads?</summary><p>Choose Downloads, prepare a file, then select Save file. Your browser chooses the destination. The launcher clears temporary copies when its service closes normally.</p></details>
+    <details><summary>Why can’t I see an installer?</summary><p>The catalog opens source repositories. The download manager lists a release only when the local service starts with a signed Remedy manifest and trusted public keys.</p></details>
+    <details><summary>What if verification fails?</summary><p>Check the release channel and platform. Retry the transfer from the beginning. If it fails again, stop and contact the maintainer. Keep verification enabled.</p></details>
+    <details><summary>Can I connect another tool?</summary><p>The local API exposes health, catalog and transfer status under <code>/api/v1</code>. Download the OpenAPI definition from the manager to see the available operations.</p></details>
+   </div>
+  </div>
+ </section>
+</main>
+<footer><div><b>BAREBONES PROJECTS®</b><div class="micro">CULTURE BY CONCEPT</div></div><p>© 2026 BareBones Projects®. All rights reserved. Client logos, brand marks, and featured project deliverables remain the property of their respective owners.</p></footer>
+<script>
+const catalog = __CATALOG__;
+const find = id => document.getElementById(id);
+function filter(){
+ const term = find('search').value.trim().toLowerCase();
+ const matches = catalog.items.filter(x => (x.name+' '+x.group+' '+x.slug).toLowerCase().includes(term));
+ const root = find('matches');
+ root.replaceChildren();
+ for(const x of matches){
+   const a=document.createElement('a'), b=document.createElement('b'), label=document.createElement('strong'), small=document.createElement('small'), go=document.createElement('span');
+   a.className='tile';a.href=x.url;a.target='_blank';a.rel='noopener noreferrer';
+   b.textContent=x.name.split(' ').slice(0,2).map(n=>n[0]).join('').toUpperCase();
+   label.textContent=x.name;small.textContent=x.group;label.append(small);go.textContent='↗';a.append(b,label,go);root.append(a);
+ }
+ if(!matches.length)root.textContent='No matches. Try a tool name or clear your search.';
+ find('count').textContent=matches.length+' of '+catalog.items.length+' projects';
+}
+find('search').oninput=filter;
+filter();
+for(const button of document.querySelectorAll('.feature')){
+ button.onclick=()=>{
+   for(const other of document.querySelectorAll('.feature')){
+     const selected=other===button;
+     other.setAttribute('aria-pressed',String(selected));
+     other.nextElementSibling.hidden=!selected;
+     find(other.getAttribute('aria-controls')).hidden=!selected;
+   }
+   if(!find('browse').hidden)filter();
+   else find('count').textContent=find('stage').hidden?'JSON · '+catalog.items.length+' projects':'Manual confirmation required';
+ };
+}
+find('export').onclick=()=>{
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(catalog,null,2)],{type:'application/json'}));
+ a.download='remedy-catalog.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+find('copy').onclick=async()=>{
+ try{await navigator.clipboard.writeText(find('commands').textContent);find('copy').textContent='Copied';}
+ catch{const range=document.createRange();range.selectNodeContents(find('commands'));const s=getSelection();s.removeAllRanges();s.addRange(range);find('copy').textContent='Selected · use Copy';}
+ setTimeout(()=>find('copy').textContent='Copy commands',2400);
+};
+
+// A static line drawing around the original mark. Redraw only on resize.
+const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d');
+function draw(){
+ const n=Math.min(2300,Math.round(canvas.clientWidth*Math.min(2,devicePixelRatio)));
+ if(!n)return;
+ canvas.width=canvas.height=n;
+ ctx.setTransform(n/900,0,0,n/900,n/2,n/2);
+ const tau=Math.PI*2;
+ const haze=ctx.createRadialGradient(0,0,80,0,0,440);
+ haze.addColorStop(0,'#bcff0000');haze.addColorStop(.55,'#bcff000d');haze.addColorStop(1,'#bcff0000');
+ ctx.fillStyle=haze;ctx.fillRect(-450,-450,900,900);
+ for(let i=0;i<144;i++){
+   const f=i/143, w=f*tau;
+   ctx.beginPath();
+   for(let j=0;j<=550;j++){
+     const a=j/550*tau, r=292+63*Math.cos(w+a*3)+31*Math.sin(a*4)+18*Math.sin(2*a+w);
+     const x=r*Math.cos(a)+46*Math.sin(w+2*a),y=r*Math.sin(a)+30*Math.sin(w-2*a);
+     if(!j)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+   }
+   ctx.strokeStyle='rgba(188,255,0,'+(.11+.38*Math.pow(Math.sin(w*.5),4))+')';ctx.lineWidth=.94;ctx.stroke();
+ }
+ ctx.beginPath();ctx.arc(0,0,407,0,tau);ctx.setLineDash([1,6]);ctx.strokeStyle='#6a725e';ctx.lineWidth=1.1;ctx.stroke();ctx.setLineDash([]);
+ for(let i=0;i<72;i++){
+   ctx.rotate(tau/72);ctx.beginPath();ctx.moveTo(0,403);ctx.lineTo(0,i%9===0?421:410);ctx.strokeStyle=i%9===0?'#bcff00':'#444b36';ctx.stroke();
+ }
+}
+new ResizeObserver(draw).observe(canvas);
+</script>
+</body></html>

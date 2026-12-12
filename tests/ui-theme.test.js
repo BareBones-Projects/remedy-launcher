@@ -19,6 +19,7 @@ test('preview never claims installed versions or native updater support',()=>{
  const html=read('public/index.html'),app=read('public/app.js');
  assert.doesNotMatch(html,/Installed v\d/);
  assert.doesNotMatch(app,/Installed v\d/);
- assert.match(html,/Installer integration pending/);
+ assert.match(html,/id="downloadPanel"/);
+ assert.match(html,/It never runs the file/);
  assert.match(app,/noopener noreferrer/);
 });

@@ -1,6 +1,6 @@
 'use strict';
 const BROWSER_REPO='BareBones-Projects/Tuna-Browser';
-const LAUNCHER_REPO='BareBones-Projects/Remedy-Launcher';
+const LAUNCHER_REPO='BareBones-Projects/remedy-launcher';
 const API_BASE='https://api.github.com/repos/';
 const BROWSER_BRIDGE_MANIFEST='https://raw.githubusercontent.com/BareBones-Projects/Tuna-Browser/main/launcher/bridge-manifest.json';
 function selectPlatform(platform=process.platform,arch=process.arch){
@@ -45,11 +45,12 @@ function selectReleaseAsset(release, target=selectPlatform(), repo=BROWSER_REPO)
   const asset=assets.find(item=>{
     if(typeof item.name!=='string'||!matchesPlatform(item.name)||typeof item.browser_download_url!=='string')return false;
     let parsed;try{parsed=new URL(item.browser_download_url)}catch{return false}
-    if(parsed.protocol!=='https:'||parsed.hostname!=='github.com'||parsed.username||parsed.password||parsed.search||parsed.hash)return false;
+    if(parsed.port||parsed.protocol!=='https:'||parsed.hostname!=='github.com'||parsed.username||parsed.password||parsed.search||parsed.hash)return false;
     const segments=parsed.pathname.split('/').filter(Boolean);
     if(segments.length!==6||segments[2]!=='releases'||segments[3]!=='download')return false;
-    if(segments[0]!==expectedRepo.split('/')[0]||segments[1]!==expectedRepo.split('/')[1])return false;
-    return decodeURIComponent(segments[4])===releaseTag&&decodeURIComponent(segments[5])===item.name;
+    if((segments[0]+'/'+segments[1]).toLowerCase()!==expectedRepo.toLowerCase())return false;
+    if(!/^[a-zA-Z0-9_][a-zA-Z0-9._+-]*$/.test(item.name))return false;
+    try{return decodeURIComponent(segments[4])===releaseTag&&decodeURIComponent(segments[5])===item.name;}catch{return false;}
   });
   if(!asset) throw new Error(`No supported ${target.os} installer asset in latest stable release`);
   return Object.freeze({tag:release.tag_name,name:asset.name,url:asset.browser_download_url,size:asset.size||null});

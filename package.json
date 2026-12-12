@@ -1,8 +1,8 @@
 {
   "name": "remedy-launcher",
-  "version": "0.10.3-alpha.1",
+  "version": "0.11.0-alpha.1",
   "private": false,
-  "description": "Remedy Launcher Alpha CLI and Midnight Blue browser preview",
+  "description": "Remedy Launcher with local API, download queue and signed managed installs",
   "bin": {
     "remedy-launcher": "src/cli.js",
     "remedy-manage": "src/manage-cli.js"
@@ -10,9 +10,10 @@
   "scripts": {
     "start": "node src/cli.js",
     "manage": "node src/manage-cli.js",
-    "check": "node --check src/cli.js && node --check src/manifest.js && node --check src/signed-install.js && node --check src/manage-cli.js && node --check public/app.js && node --check public/catalog-data.js && node --check public/catalog-model.mjs && node --check scripts/preview-server.cjs && node --check src/native-target.js && node --check src/tuna-verification.js",
-    "test": "node --test tests/manifest.test.js tests/signed-install.test.js tests/catalog-model.test.mjs tests/ui-theme.test.js tests/preview-server.test.js tests/native-target.test.js tests/tuna-verification.test.js",
-    "preview": "node scripts/preview-server.cjs"
+    "check": "node --check src/cli.js && node --check src/manifest.js && node --check src/signed-install.js && node --check src/manage-cli.js && node --check public/app.js && node --check public/catalog-data.js && node --check public/catalog-model.mjs && node --check scripts/preview-server.cjs && node --check src/native-target.js && node --check src/api.js && node --check src/downloads.js && node --check public/transfers.mjs && node --check scripts/showcase.cjs",
+    "test": "node --test",
+    "preview": "node scripts/preview-server.cjs",
+    "showcase": "node scripts/showcase.cjs"
   },
   "engines": {
     "node": ">=20"
@@ -28,6 +29,7 @@
     "LICENSE",
     "INSTALLATION.md",
     "SECURITY.md",
-    "scripts/"
+    "scripts/",
+    "showcase/"
   ]
 }
