@@ -21,3 +21,35 @@ button,input,textarea{font:inherit}button{cursor:pointer}a{color:inherit;text-de
 @media(max-width:840px){.app-window{margin:0;border-radius:0;grid-template-columns:66px minmax(0,1fr);min-height:100vh}.sidebar{padding:13px 7px}.brand span,.nav-item>span:last-child,.sidebar-bottom span{display:none}.brand{padding:0}.brand img{width:49px;height:49px}.nav-item{justify-content:center;padding:12px 3px}.sidebar-bottom{justify-content:center}.topbar{padding:14px}.app-main{padding:0 14px}.download-dock{margin:0 14px 12px}.catalog-grid,.catalog-section:first-child .catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-devices{opacity:.5}}
 @media(max-width:540px){.app-window{grid-template-columns:55px minmax(0,1fr)}.brand img{width:42px;height:42px}.topbar-actions .header-link{display:none}.search-shell kbd{display:none}.search-shell{height:42px;padding-inline:7px}.search-shell input{font-size:11px}.hero{height:140px}.hero-copy{padding:24px 11px;gap:9px}.hero-mark{width:51px;height:51px}.hero h1{font-size:23px}.hero-copy p:last-child{font-size:10px}.hero-devices{display:none}.view-titlebar{display:block}.view-titlebar h2{font-size:20px}.view-counter{display:inline-block;margin:8px 0}.catalog-grid,.catalog-section:first-child .catalog-grid{grid-template-columns:1fr}.catalog-card,.catalog-section:first-child .catalog-card{min-height:122px}.catalog-section:first-child .app-avatar{width:58px;height:58px}.download-dock{padding:10px;gap:8px}.dock-title{min-width:92px}.dock-title strong{font-size:12px}.dock-title small{font-size:9px}.dock-separator,.dock-progress-meta small{display:none}.dock-progress-meta strong{font-size:10px}.dock-link{padding:5px}.panel-heading{flex-direction:column;align-items:start}.section-head{flex-direction:column;align-items:start}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Download manager · Midnight Blue 01 */
+.brand img,.hero-mark{object-fit:contain;height:auto;filter:none}
+.app-window{overflow:clip}
+.download-dock{text-align:left;color:var(--text);font:inherit}
+.download-dock:hover{border-color:var(--cyan)}
+.dock-progress-meta strong,.file,.managed-note,.transfer,.settings-row{overflow-wrap:anywhere}
+#downloadPanel{padding:20px;border:1px solid var(--line);border-radius:14px;background:var(--panel);margin-bottom:24px}
+#runtime,.managed-note,.transfer small,.transfer span,.transfer code{font-size:12px;color:#b2cbe3}
+.transfer{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1.5rem;align-items:center;padding:22px 0;border-bottom:1px solid var(--line)}
+.transfer strong{display:block;font-size:16px}
+.transfer small{display:block;margin-top:2px}
+.transfer-buttons{display:flex;gap:.6rem;flex-wrap:wrap}
+.transfer-buttons button:disabled{opacity:.6}
+.transfer details{color:var(--cyan);font-size:11px;margin-top:5px}
+.transfer summary{cursor:pointer;width:max-content}
+progress{display:block;width:100%;height:7px;appearance:none;overflow:hidden;margin:10px 0 5px;background:#25415d;border:none;border-radius:20px;accent-color:var(--cyan)}
+progress::-webkit-progress-bar{background:#25415d}
+progress::-webkit-progress-value{background:var(--cyan)}
+progress::-moz-progress-bar{background:var(--cyan)}
+.managed-note{margin-top:25px}
+.managed-note strong{color:var(--text);font-size:15px}
+.managed-note a,.inline{color:var(--cyan);text-decoration:underline}
+#transferFeedback{color:var(--cyan)}
+@media(max-width:650px){
+ .transfer{grid-template-columns:minmax(0,1fr);gap:12px}
+ .transfer-buttons>*{min-height:42px}
+ #downloadPanel{padding:14px}
+ .dock-icon{display:none}
+ .settings-row{flex-direction:column}
+ .topbar-actions{gap:5px}
+}

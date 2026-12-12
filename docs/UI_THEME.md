@@ -15,19 +15,19 @@ Selected visual direction: the dark-blue Remedy Launcher desktop concept. Retain
 | Text | `#edf6ff` |
 | Typography | System UI / Inter fallback, large clear hero title, compact card metadata |
 | Shell | 222px desktop sidebar, responsive icon rail on narrower widths |
-| Hero | Local `hero-landscape.svg` and custom `remedy-mark.svg`, no remote image dependencies |
+| Hero | Local `hero-landscape.svg` and original 169 × 150 white `remedy-mark.svg`, no remote image dependencies |
 | Cards | Raised navy panels, subtle cyan edge, title, description, external repository action |
-| Bottom dock | Persistent visual download-status region, explicitly zero active transfers |
+| Bottom dock | Live download status and manager shortcut |
 
 ### Actual interactions
-- Section navigation: Home, Library, Updates, Repositories, Extensions, Tools, Themes, Settings.
+- Section navigation: Home, Library, Downloads, Repositories, Extensions, Tools, Themes, Settings.
 - Search filters the 13 known repository cards; Ctrl/Cmd+K focuses search; Escape clears.
 - Cards open the correct `BareBones-Projects` GitHub repository using safe external links.
 - Folder selection only lists names and sizes in the user's browser; no file upload is made.
-- A support form posts only if the deployment provides the corresponding API endpoint. Local preview does not offer the endpoint.
+- The support form downloads a text draft for manual review. The Downloads view talks only to the local service.
 
 ### Not shipped
-No installed-version detection, automatic updater, arbitrary application launch, download queue, package installation, provider sign-in, rollback button or privileged operation exists in this UI. The download dock and project status are informational, not simulated progress. No release is certified merely by previewing cards.
+Automatic updates, arbitrary application launch, OS package installation, sign-in and privileged actions are unavailable. The manager can display the active managed file and offer a signed release when explicitly configured.
 
 ## Run for review
 ```sh
@@ -37,7 +37,7 @@ npm test
 npm run preview
 # open http://127.0.0.1:8765/
 ```
-Requires Node.js >=20 and a modern desktop browser. The preview server binds loopback only and does not provide an upload or write API.
+Requires Node.js >=20 and a modern desktop browser. The preview server binds loopback only and accepts only the documented session actions.
 
 ## Acceptance checks
 - At 1600×900, hero, sidebar, first project row and dock should be immediately visible.

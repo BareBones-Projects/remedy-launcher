@@ -9,7 +9,7 @@ Searched known GitHub accounts/organization for a distinct BonesLauncher reposit
 - Windows x64/arm64: signed installer EXE, subject to Authenticode/SmartScreen testing.
 - macOS x64/arm64: signed and notarized DMG or ZIP, subject to Gatekeeper testing.
 - Managed CLI foundation: user-scoped versioned files under `~/.remedy-launcher/managed`; no elevation, package manager commands, installer execution, or autostart.
-- Native package deployment is not implemented by the managed CLI. The CLI stages one authenticated, local regular file and switches an active-version state record. External package managers must be integrated separately after review.
+- Native package deployment is not implemented by the managed CLI. The CLI and local service stage an authenticated regular file and switch an active-version state record. External package managers must be integrated separately after review.
 
 ## Channels and update policy
 stable is default public release policy, beta is opt-in preview, nightly is opt-in development. Each signed manifest explicitly carries the chosen channel. No unattended updates, downgrade, or channel switching. Pin a release identity, inspect release notes, confirm permissions and request explicit consent before applying. Stable is not implied by the GitHub latest tag alone.

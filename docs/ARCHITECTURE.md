@@ -1,18 +1,24 @@
-# Architecture
+# How Remedy Launcher works
 
-## Implemented components
-- `src/cli.js`: read-only status, latest-release metadata discovery and browser bridge inspection.
-- `src/manifest.js`: allowlisted GitHub release URL and Tuna Browser bridge contract validation.
-- `src/signed-install.js`: Ed25519 manifest validation, SHA-256, user-scoped managed artifact staging, state rollback, and uninstall of active staged artifact.
-- `src/manage-cli.js`: explicit-consent CLI for the experimental managed artifact workflow.
-- `public/index.html`, `public/app.js`, `public/catalog-data.js`, `public/catalog-model.mjs`, `public/style.css`, `public/assets/`: Midnight Blue 01 browser-preview shell and theme assets, safe catalog filtering, user-selected folder listing and support form.
-- `config/ecosystem.json`: canonical grouped catalog inventory (mirrored into browser JavaScript for standalone static hosting); keep both in sync.
-- `config/repositories.json`, `api/openapi.yaml`: server/repository metadata contracts, not proof that a hosted backend is available.
-- `tests/`: Node's built-in test runner; `.github/workflows/`: CI.
+The Node service binds to numeric IPv4 loopback. The public showcase works separately as a static file.
 
-## Boundaries
-There is no privileged native installer executor in the current application. The managed installer stages a verified artifact in a versioned user directory; it does not execute it, register an app with the OS, create system services or install a browser extension. The web catalog only navigates to GitHub repository pages.
+| Component | Responsibility |
+| --- | --- |
+| `src/cli.js` and `src/manifest.js` | Report status, inspect release metadata, validate the Tuna Browser bridge and start the local service. |
+| `src/native-target.js` | Resolve platform package format where supported. This does not check release availability. |
+| `scripts/preview-server.cjs` | Serve local assets from `public/` and route the versioned API. |
+| `src/api.js` and [OpenAPI](../api/openapi.yaml) | Return catalog, platform, session, transfer and installation data. Validate browser actions. |
+| `src/downloads.js` | Serialize transfers, enforce limits, verify the staged bytes and expose prepared attachments. |
+| `src/manage-cli.js` and `src/signed-install.js` | Check signatures, stage a file and manage versions under the user account. |
+| `public/transfers.mjs` | Read the queue, update the dock and show actions appropriate for each state. |
+| `config/ecosystem.json` | Own the 13 project destinations used by the API and showcase. Keep `public/catalog-data.js` in sync. |
+| `showcase/index.html` and `scripts/showcase.cjs` | Build the self-contained public feature page. |
+| `tests/` | Run the complete suite with `npm test`. |
 
-The UI uses local Remedy SVG mark and landscape assets plus CSS icon tiles, without network-image dependencies. It deliberately does not report installed versions or fake download progress. See [UI theme lock](UI_THEME.md).
+Use the API from the launcher origin. Reads expose no private keys or file paths. Writes require an exact Origin header and the random session token returned by `GET /api/v1/session`. Installation requires the additional consent header after a user confirmation. The service allows 60 authenticated writes per minute. These controls limit browser requests. A process already running under the local account can read the session. Do not expose the service through a proxy.
 
-BareBones Projects, Designed by: Justin Levesque-Welsch.
+No ticket or identity provider is connected. Support drafts are local files. No content from the folder picker is transmitted.
+
+BAREBONES PROJECTS® · CULTURE BY CONCEPT
+
+© 2026 BareBones Projects®. All rights reserved. Client logos, brand marks, and featured project deliverables remain the property of their respective owners.

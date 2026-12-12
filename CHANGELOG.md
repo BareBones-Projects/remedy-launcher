@@ -1,6 +1,13 @@
 # Changelog
 
-## Unreleased (pre-alpha review)
+## 0.11.0-alpha.1 · Review build
+
+- Integrated the final white REMEDY mark in the launcher and standalone website.
+- Added the loopback API, live download dock, queue controls and file verification.
+- Added an offline user install guide, signed-release staging and update checks.
+- Added a local support draft and a searchable website section.
+
+## 0.10.3-alpha.1
 - Implemented the approved Midnight Blue 01 desktop-shell browser theme, keyboard search, navigation filters and local SVG assets.
 - Added local-only `npm run preview` server, negative-path tests and UI acceptance documentation.
 - Added grouped, image-backed BareBones project-directory cards with external repository links.

@@ -1,9 +1,11 @@
 // Remedy Launcher / Midnight Blue 01. Browser UI only, never executes packages.
+import {connectDownloads} from './transfers.mjs';
 import {catalog} from './catalog-data.js';
 import {filterEntries,groupEntries,viewMeta,repositoryURL} from './catalog-model.mjs';
 const el=id=>document.getElementById(id);
 const search=el('globalSearch'),root=el('catalogGroups');
 let view='home';
+const refreshDownloads = connectDownloads();
 const iconPaths={
 fish:'<path d="M3 12c5-7 12-7 17 0-5 7-12 7-17 0ZM3 12l-2-4v8l2-4Zm12 0h.01"/>',
 search:'<circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 6 6"/>',
@@ -36,6 +38,9 @@ function render(){
  el('viewTitle').textContent=search.value.trim()?'Search · '+meta.title:meta.title;
  el('viewEyebrow').textContent=meta.eyebrow;el('notice').textContent=meta.notice;
  el('viewCount').textContent=results.length+' repository link'+(results.length===1?'':'s');
+ root.hidden=['updates','settings'].includes(view);
+ el('viewCount').hidden=root.hidden;
+ el('downloadPanel').hidden=view!=='updates';
  root.replaceChildren();
  if(!results.length){
   const empty=document.createElement('div');empty.className='empty-result';empty.textContent=view==='updates'||view==='settings'?meta.notice:'No matching projects. Search again or open Library.';root.append(empty);
@@ -56,15 +61,30 @@ function render(){
 }
 function setView(next){
  view=next;
+ if(view==='updates')refreshDownloads();
+ window.scrollTo(0,0);
  document.querySelectorAll('.nav-item').forEach(b=>{let active=b.dataset.view===view;b.classList.toggle('active',active);if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
  render();
 }
 document.querySelectorAll('.nav-item').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.view)));
-search.addEventListener('input',render);
+search.addEventListener('input',()=>{if(view==='updates'||view==='settings')setView('library');else render()});
+el('showDownloads').addEventListener('click',()=>{setView('updates');el('refreshQueue').focus()});
+for(const button of document.querySelectorAll('.nav-item'))button.setAttribute('aria-label',button.lastElementChild.textContent);
 document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();search.focus();search.select()}else if(e.key==='Escape'&&document.activeElement===search){search.value='';search.blur();render()}});
 el('notifications').addEventListener('click',()=>setView('updates'));
 el('login').addEventListener('click',()=>setView('settings'));
 const folder=el('folder');el('openFiles').addEventListener('click',()=>folder.click());
 folder.addEventListener('change',()=>{const list=el('filelist');list.replaceChildren();for(const f of folder.files){const row=document.createElement('div');row.className='file';row.textContent=(f.webkitRelativePath||f.name)+' · '+Math.ceil(f.size/1024)+' KB';list.append(row)}if(!folder.files.length)list.textContent='No files selected.'});
-el('ticket').addEventListener('submit',async e=>{e.preventDefault();const status=el('ticketStatus');status.textContent='Submitting…';try{const response=await fetch('/api/support/tickets',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(e.currentTarget)))});const body=await response.json();status.textContent=response.ok?'Ticket submitted.':body.error||'Support unavailable.'}catch{status.textContent='Support unavailable. Open a GitHub issue instead.'}});
+el('ticket').addEventListener('submit',e=>{
+ e.preventDefault();
+ const {subject,message}=Object.fromEntries(new FormData(e.currentTarget));
+ if(!subject.trim()||!message.trim()){el('ticketStatus').textContent='Add a subject and details.';return;}
+ const draft=new Blob([subject.trim()+'\n\n'+message.trim()+'\n'],{type:'text/plain'});
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(draft);
+ a.download='remedy-support-draft.txt';
+ a.click();
+ setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+ el('ticketStatus').textContent='Draft prepared locally. No ticket was sent.';
+});
 render();

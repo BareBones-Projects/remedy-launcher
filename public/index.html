@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#07111d">
-<meta name="description" content="Remedy Launcher, BareBones Projects directory preview.">
+<meta name="description" content="Remedy Launcher project catalog and local download manager.">
 <title>Remedy Launcher | BareBones Projects</title><link rel="icon" href="./assets/remedy-mark.svg" type="image/svg+xml"><link rel="stylesheet" href="./style.css"></head>
 <body>
 <div class="app-window" id="top">
@@ -10,14 +10,14 @@
   <nav class="side-nav" id="navigation" aria-label="Sections">
    <button type="button" class="nav-item active" data-view="home" aria-current="page"><span class="nav-glyph">⌂</span><span>Home</span></button>
    <button type="button" class="nav-item" data-view="library"><span class="nav-glyph">▦</span><span>Library</span></button>
-   <button type="button" class="nav-item" data-view="updates"><span class="nav-glyph">⇩</span><span>Updates</span></button>
+   <button type="button" class="nav-item" data-view="updates"><span class="nav-glyph">⇩</span><span>Downloads</span></button>
    <button type="button" class="nav-item" data-view="repositories"><span class="nav-glyph">⬡</span><span>Repositories</span></button>
    <button type="button" class="nav-item" data-view="extensions"><span class="nav-glyph">✣</span><span>Extensions</span></button>
    <button type="button" class="nav-item" data-view="tools"><span class="nav-glyph">⚒</span><span>Tools</span></button>
    <button type="button" class="nav-item" data-view="themes"><span class="nav-glyph">◈</span><span>Themes</span></button>
    <button type="button" class="nav-item" data-view="settings"><span class="nav-glyph">⚙</span><span>Settings</span></button>
   </nav>
-  <div class="sidebar-bottom"><i class="status-dot"></i><span>Catalog preview online</span></div>
+  <div class="sidebar-bottom"><i class="status-dot"></i><span>Project catalog</span></div>
  </aside>
  <div class="content-column">
   <header class="topbar">
@@ -26,19 +26,37 @@
   </header>
   <main class="app-main">
    <section id="hero" class="hero" aria-labelledby="heroTitle">
-    <div class="hero-copy"><img class="hero-mark" src="./assets/remedy-mark.svg" alt=""><div><p class="eyebrow">BAREBONES PROJECTS · ALPHA UI</p><h1 id="heroTitle">Remedy Launcher</h1><p>Apps · Repositories · Tools · Extensions</p></div></div>
+    <div class="hero-copy"><img class="hero-mark" src="./assets/remedy-mark.svg" alt=""><div><p class="eyebrow">BAREBONES PROJECTS® · ALPHA</p><h1 id="heroTitle">Remedy Launcher</h1><p>Apps · Repositories · Tools · Extensions</p></div></div>
     <div class="hero-devices" aria-hidden="true"><div class="fake-monitor monitor-one"><i></i><span></span><span></span><span></span></div><div class="fake-monitor monitor-two"><i></i><span></span><span></span></div></div>
     <div class="hero-dots" aria-hidden="true"><i class="active"></i><i></i><i></i></div>
    </section>
    <div class="view-titlebar"><div><p class="eyebrow" id="viewEyebrow">BAREBONES ECOSYSTEM</p><h2 id="viewTitle">Featured projects</h2></div><span id="viewCount" class="view-counter">Repository links only</span></div>
    <p id="notice" class="view-notice" role="status" aria-live="polite">Explore project repositories. Native installation and automatic updates are not yet supported.</p>
    <div id="catalogGroups" class="catalog-root" aria-live="polite"></div>
+   <section id="downloadPanel" hidden aria-labelledby="viewTitle">
+    <div class="panel-heading"><strong id="runtime">Checking local service…</strong><button class="small-button" id="refreshQueue" type="button">Refresh</button></div>
+    <div id="transfers"></div>
+    <p role="status" id="transferFeedback"></p>
+    <div class="managed-note">
+     <p class="eyebrow">MANAGED INSTALLATION</p>
+     <strong id="managedVersion">Checking managed files…</strong>
+     <p id="releaseNote">To add a release, start the local service with a signed manifest and trusted public keys. The three reference files come with the launcher.</p>
+     <p>Save prepared files before closing the service. Staging keeps a verified file in your user folder. It never runs the file.</p>
+     <a href="https://github.com/BareBones-Projects/remedy-launcher/releases" target="_blank" rel="noopener noreferrer">View releases ↗</a>
+    </div>
+   </section>
    <section id="workspace" class="workspace-panel"><div class="panel-heading"><div><p class="eyebrow">LOCAL WORKSPACE</p><h2>Folder preview</h2></div><button type="button" class="small-button" id="openFiles">▤ Choose folder</button></div><p class="subtle">Only file names and sizes you select are listed locally. No upload is performed.</p><div id="filelist" class="filelist">No folder selected.</div><input id="folder" type="file" webkitdirectory multiple hidden></section>
-   <section id="support" class="support-panel"><div class="panel-heading"><div><p class="eyebrow">HELP DESK</p><h2>Support preview</h2></div><span class="pill">API availability varies</span></div><form id="ticket"><label>Subject<input name="subject" required maxlength="120" placeholder="What needs fixing?"></label><label>Details<textarea name="message" required rows="3" placeholder="Reproduction steps only. Never include passwords or tokens."></textarea></label><button type="submit" class="small-button">Submit ticket</button><p id="ticketStatus" role="status"></p></form></section>
+   <section id="support" class="support-panel"><div class="panel-heading"><div><p class="eyebrow">HELP DESK</p><h2>Report a problem</h2></div><span class="pill">Private draft</span></div><p class="subtle">Save a copy, review it for sensitive information, then <a class="inline" href="https://github.com/BareBones-Projects/remedy-launcher/issues/new" target="_blank" rel="noopener noreferrer">open a GitHub issue ↗</a>. No details are sent automatically.</p><form id="ticket"><label>Subject<input name="subject" required maxlength="120" placeholder="What needs fixing?"></label><label>Details<textarea name="message" required rows="3" placeholder="Reproduction steps only. Never include passwords or tokens."></textarea></label><button type="submit" class="small-button">Save support draft</button><p id="ticketStatus" role="status"></p></form></section>
    <section id="settingsPanel" class="settings-panel" hidden><p class="eyebrow">PREFERENCES</p><h2>Display and integrations</h2><div class="settings-row"><span>Appearance</span><strong>Midnight Blue 01 · locked</strong></div><div class="settings-row"><span>Automatic installation</span><strong>Not available</strong></div><div class="settings-row"><span>Account status</span><span id="providers">OAuth providers not configured</span></div></section>
-   <footer class="footer"><span>Remedy Launcher · BareBones Projects · Alpha preview</span><a href="https://github.com/BareBones-Projects/legal-page" target="_blank" rel="noopener noreferrer">Legal</a></footer>
+   <footer class="footer"><span>BAREBONES PROJECTS® · CULTURE BY CONCEPT<br>© 2026 BareBones Projects®. All rights reserved. Client logos, brand marks, and featured project deliverables remain the property of their respective owners.</span><a href="https://github.com/BareBones-Projects/legal-page" target="_blank" rel="noopener noreferrer">Legal</a></footer>
   </main>
-  <section class="download-dock" aria-label="Download status"><div class="dock-icon">⇩</div><div class="dock-title"><strong>Downloads</strong><small>No active transfers</small></div><div class="dock-separator"></div><div class="dock-progress"><div class="dock-progress-meta"><strong>Installer integration pending</strong><small>Catalog navigation only</small></div><div class="track"><span></span></div></div><a class="dock-link" href="https://github.com/BareBones-Projects/Remedy-Launcher/releases" target="_blank" rel="noopener noreferrer" aria-label="Inspect Remedy Launcher releases">↗</a></section>
+  <button class="download-dock" id="showDownloads" type="button" aria-label="Open download manager">
+   <span class="dock-icon" aria-hidden="true">⇩</span>
+   <span class="dock-title"><strong>Downloads</strong><small id="dockCount">No active transfers</small></span>
+   <span class="dock-separator"></span>
+   <span class="dock-progress"><span class="dock-progress-meta"><strong id="dockFile">Local manager</strong><small id="dockSize"></small></span><progress aria-label="Current transfer" id="dockMeter" value="0" max="1"></progress></span>
+   <span class="dock-link" aria-hidden="true">›</span>
+  </button>
  </div>
 </div>
 <script type="module" src="./app.js"></script></body></html>

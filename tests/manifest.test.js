@@ -28,3 +28,14 @@ test('rejects unsupported third-party release repository',()=>assert.throws(()=>
 test('reject path-confused tag separator',()=>assert.throws(()=>selectReleaseAsset({tag_name:'v1.0/evil',assets:[{name:'app.deb',browser_download_url:'https://github.com/BareBones-Projects/Tuna-Browser/releases/download/v1.0%2Fevil/app.deb'}]},{os:'linux',arch:'x64',extensions:['.deb']})));
 test('rejects release URL with credentials',()=>assert.throws(()=>selectReleaseAsset({tag_name:'v1',assets:[{name:'app.deb',browser_download_url:'https://user:secret@github.com/BareBones-Projects/Tuna-Browser/releases/download/v1/app.deb'}]},{os:'linux',arch:'x64',extensions:['.deb']})));
 test('rejects release URL with query fragments',()=>assert.throws(()=>selectReleaseAsset({tag_name:'v1',assets:[{name:'app.deb',browser_download_url:'https://github.com/BareBones-Projects/Tuna-Browser/releases/download/v1/app.deb?redirect=1'}]},{os:'linux',arch:'x64',extensions:['.deb']})));
+
+test('launcher release selection handles canonical lowercase names and skips invalid paths',()=>{
+  const {LAUNCHER_REPO}=require('../src/manifest');
+  const file='remedy-x64.deb';
+  const path='/BareBones-Projects/remedy-launcher/releases/download/v1/';
+  const asset=url=>({name:file,browser_download_url:url});
+  const valid=asset('https://github.com'+path+file);
+  const assets=[asset('https://github.com:8443'+path+file),asset('https://github.com'+path+'%ZZ'),valid];
+  const result=selectReleaseAsset({tag_name:'v1',assets},selectPlatform('linux','x64'),LAUNCHER_REPO);
+  assert.equal(result.url,valid.browser_download_url);
+});
