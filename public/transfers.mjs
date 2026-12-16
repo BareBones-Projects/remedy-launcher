@@ -26,15 +26,25 @@ async function call(route, options) {
 export function connectDownloads() {
   const rows = byId('transfers');
   const feedback = byId('transferFeedback');
-  let token, timer, generation = 0, active = null;
+  let token, timer, generation = 0, active = null, wasTransferring=false;
 
   function paint(items) {
     const current = items.find(item => pending.includes(item.status));
+    if(current&&!wasTransferring)document.dispatchEvent(new Event('remedy-download-start'));
+    wasTransferring=Boolean(current);
     const completed = items.filter(item => item.status === 'ready').length;
     byId('dockCount').textContent = current ? 'Transferring' : completed ? completed + ' ready' : 'No active transfers';
     byId('dockFile').textContent = current?.file || (items.some(i=>i.status==='paused') ? 'Paused' : 'Open download manager');
     byId('dockSize').textContent = current ? bytes(current.received) + ' / ' + bytes(current.size) : 'Local session';
-    byId('dockMeter').value = current ? current.received/current.size : 0;
+    byId('dockMeter').value = current ? current.size ? current.received/current.size : 0 : 0;
+    const notifications=byId('notificationRows');notifications.replaceChildren();
+    const visible=items.filter(i=>pending.includes(i.status)||['paused','ready','failed'].includes(i.status));
+    if(!visible.length)notifications.textContent='No active or recent transfers.';
+    for(const item of visible){
+      const row=element('div','','notification-row');const title=element('strong',item.file);
+      const meter=element('progress');meter.max=item.size||1;meter.value=item.received;meter.setAttribute('aria-label',item.file);
+      row.append(title,element('small',item.status+' · '+bytes(item.received)+' / '+bytes(item.size)),meter);notifications.append(row);
+    }
     byId('releaseNote').hidden = items.some(item => item.kind === 'managed');
     for (const item of items) {
       const {id, kind, file, status, size, received} = item;
@@ -113,11 +123,15 @@ export function connectDownloads() {
       if (turn !== generation) return;
       active = state.active;
       byId('managedVersion').textContent = active || 'No managed version active';
+      const inventory=byId('installedRows');inventory.replaceChildren();
+      inventory.append(element('div',active?'Active · '+active:'No managed file staged','notification-row'));
+      if(state.previous)inventory.append(element('div','Previous · '+state.previous,'notification-row'));
       paint(items);
     } catch {
       if (turn !== generation) return;
       token = null;
       rows.replaceChildren();
+      byId('notificationRows').textContent='Local manager offline.';byId('installedRows').textContent='Managed inventory unavailable. Start the local service.';
       byId('runtime').textContent = 'Run remedy-launcher serve and open its local address to use downloads.';
       byId('managedVersion').textContent = 'Managed state unavailable';
       byId('dockCount').textContent = 'Disconnected';

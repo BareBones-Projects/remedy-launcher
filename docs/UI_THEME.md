@@ -1,51 +1,22 @@
-# Remedy Launcher visual theme: Midnight Blue 01
+# Remedy Launcher | shared Tuna visual system
+Description: Current approved visual direction and implementation notes.
 
-**Status:** approved visual direction, implemented as browser-preview UI, awaiting PR verification. This is not a native Windows/macOS/Linux launcher distribution.
+The December nine-reference review supersedes Midnight Blue 01. Keep the approved Remedy logo. The new system is shared with Tuna: `public/themes/shared-ui.css` and `night-light.js`. The launcher-specific layout is `public/style.css`; product catalog and local-service interactions remain independent.
 
-## Design lock
-Selected visual direction: the dark-blue Remedy Launcher desktop concept. Retain these core properties through alpha unless a new visual review approves changes.
+- Dark #101010 / #191919 / #262626; light #FAFAFA / #FFFFFF / #E5E5E5. Neon #DFFF00 is the brand glow, not the whole page.
+- Sidebar uses a slim active marker and icon glow. Non-home views use the shared directional depth; homepage hero reacts subtly to the cursor.
+- Project cards open an original floating detail dialog with direct source and release links. No third-party design artwork is bundled.
+- The top notification panel and Downloads dock read real queue state; Installed lists Remedy-managed staged files only.
+- Appearance is persisted locally; reduced-motion disables animation. Night Light is a decorative single-line caret companion, not an AI integration.
 
-| Token / component | Specification |
-| --- | --- |
-| Base background | `#030b14` |
-| Panel background | `#081726` |
-| Deep surface | `#0b1d30` |
-| Accent blue | `#0788f9` |
-| Cyan focus | `#42caff` |
-| Text | `#edf6ff` |
-| Typography | System UI / Inter fallback, large clear hero title, compact card metadata |
-| Shell | 222px desktop sidebar, responsive icon rail on narrower widths |
-| Hero | Local `hero-landscape.svg` and original 169 × 150 white `remedy-mark.svg`, no remote image dependencies |
-| Cards | Raised navy panels, subtle cyan edge, title, description, external repository action |
-| Bottom dock | Live download status and manager shortcut |
+See [the nine-reference review](UI_REFERENCE_REVIEW.md) for the complete audit and gaps.
 
-### Actual interactions
-- Section navigation: Home, Library, Downloads, Repositories, Extensions, Tools, Themes, Settings.
-- Search filters the 13 known repository cards; Ctrl/Cmd+K focuses search; Escape clears.
-- Cards open the correct `BareBones-Projects` GitHub repository using safe external links.
-- Folder selection only lists names and sizes in the user's browser; no file upload is made.
-- The support form downloads a text draft for manual review. The Downloads view talks only to the local service.
-
-### Not shipped
-Automatic updates, arbitrary application launch, OS package installation, sign-in and privileged actions are unavailable. The manager can display the active managed file and offer a signed release when explicitly configured.
-
-## Run for review
+## Review
 ```sh
-node --version
 npm run check
 npm test
 npm run preview
-# open http://127.0.0.1:8765/
 ```
-Requires Node.js >=20 and a modern desktop browser. The preview server binds loopback only and accepts only the documented session actions.
-
-## Acceptance checks
-- At 1600×900, hero, sidebar, first project row and dock should be immediately visible.
-- At 840px/540px breakpoints, navigation collapses into an icon rail; all 13 cards remain accessible.
-- All cards remain keyboard-focusable and external links use `noopener noreferrer`.
-- Search, filters, direct repository navigation and local folder preview work without external API calls.
-- Reduce-motion preference disables visual transitions.
-- The only footer legal control is a text link to the BareBones legal-page repository.
-- CI tests must pass for the exact pull request commit; manual browser screenshots and native OS tests are separate release evidence.
+Open http://127.0.0.1:8765/ on a modern browser. Compare dark and light, narrow and wide layouts, product dialog focus and Escape handling, download offline/active state, and installed empty/active state. Native system installation and automatic updates are not available. Do not infer native install success from a staged file.
 
 BareBones Projects, Designed by: Justin Levesque-Welsch.

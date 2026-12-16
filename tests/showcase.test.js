@@ -11,7 +11,8 @@ const catalog = require('../config/ecosystem.json');
 test('standalone showcase embeds the exact mark, version and working internal links', () => {
   const html = showcase();
   assert.ok(html.includes(version));
-  assert.doesNotMatch(html, /__(MARK|CATALOG|VERSION)__|<script src|fetch\s*\(/);
+  assert.ok(html.includes(fs.readFileSync(require.resolve('../public/themes/shared-ui.css'),'utf8')));
+  assert.doesNotMatch(html, /__(MARK|CATALOG|VERSION|SHARED_CSS|NIGHT_LIGHT)__|<script src|fetch\s*\(/);
   const mark = html.match(/data:image\/svg\+xml;base64,([^"]+)/)[1];
   assert.deepEqual(Buffer.from(mark, 'base64'), fs.readFileSync(require.resolve('../public/assets/remedy-mark.svg')));
   for (const [, id] of html.matchAll(/(?:href="#|aria-controls=")([^"]+)"/g)) {

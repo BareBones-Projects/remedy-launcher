@@ -8,7 +8,8 @@ repositories:['Repositories','SOURCE DIRECTORY','Repository cards open their Git
 extensions:['Extensions & plugins','EXTENSIONS','Installation is not implemented in this preview.'],
 tools:['BareBones tools','TOOLS & SERVICES','Browse tools on their official repositories.'],
 themes:['BareBones themes','APPEARANCE','Theme installation is not performed here.'],
-settings:['Settings','PREFERENCES','Midnight Blue 01 is the locked visual theme. Sign-in is not configured.']
+installed:['Installed','MANAGED INVENTORY','Only Remedy-managed staged files are listed.'],
+settings:['Settings','PREFERENCES','Choose dark or light appearance. Sign-in is not configured.']
 };
 export function viewMeta(view){const a=metadata[view]||metadata.home;return {title:a[0],eyebrow:a[1],notice:a[2]}}
 export function repositoryURL(slug){
@@ -18,7 +19,7 @@ export function repositoryURL(slug){
 export function filterEntries(entries,{view='home',search=''}={}){
  const query=String(search??'').trim().toLocaleLowerCase();
  return entries.filter(item=>{
-  if(view==='updates'||view==='settings')return false;
+  if(['updates','settings','installed'].includes(view))return false;
   if(view==='extensions'&&!['dark-search-extention','TruthMeta','obsidian-plugins-alt-atlas'].includes(item.slug))return false;
   if(view==='tools'&&item.group!=='BareBones Tools & Services')return false;
   if(view==='themes'&&item.group!=='BareBones Themes')return false;
