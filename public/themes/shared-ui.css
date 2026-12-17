@@ -1,0 +1,35 @@
+/* BAREBONES PROJECTS® · Tuna / Remedy shared UI v1.0 · Designed by Justin Levesque-Welsch */
+:root {
+ color-scheme:dark; --bg:#101010; --panel:#191919; --surface:#262626; --line:#363636;
+ --text:#fafafa; --muted:#a3a3a3; --primary:#DFFF00; --cyan:#DFFF00; --success:#DFFF00;
+ --accent-ink:#101010; --glow-primary:#ffffff; --glow-secondary:#DFFF00; --orbit-duration:24s;
+ --orbit-direction:normal; --glow-strength:.65;
+ --depth:0 0 0 1px rgba(165,165,165,.04),-9px 9px 9px -.5px #0000000a,-18px 18px 18px -1.5px #00000014,-37px 37px 37px -3px #00000029,-75px 75px 75px -6px #0000003d,-150px 150px 150px -12px #0000007a;
+ --work-surface:radial-gradient(ellipse at 74% 0%,#ffffff0b,transparent 58%),linear-gradient(145deg,var(--panel),var(--bg));
+ font-family:Inter,ui-sans-serif,system-ui,sans-serif;
+}
+:root[data-theme=light] {color-scheme:light;--bg:#fafafa;--panel:#fff;--surface:#e5e5e5;--line:#d2d2d2;--text:#151515;--muted:#595959;--cyan:#536100;--success:#536100;--work-surface:radial-gradient(ellipse at 74% 0%,#fff,transparent 58%),linear-gradient(145deg,#eee,#fafafa)}
+:root[data-glow=off]{--glow-strength:0}
+:root[data-glow=off] .orbit-frame{animation:none;background:var(--line)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+button,input,textarea,select{font:inherit}
+button,a,input,textarea,select{ -webkit-tap-highlight-color:transparent }
+:where(button,a,input,textarea,select):focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+::selection{background:#DFFF00;color:#101010}
+.shared-surface{background:var(--work-surface);color:var(--text);border:1px solid var(--line);border-radius:16px;box-shadow:var(--depth)}
+.shared-active{position:relative;border-color:var(--line);background:var(--surface);color:var(--text)}
+.shared-active::before{content:"";position:absolute;left:0;top:24%;bottom:24%;width:3px;background:var(--primary);border-radius:3px;box-shadow:0 0 12px var(--primary)}
+.shared-active .nav-glyph,.shared-active .tab-icon{color:var(--cyan);filter:drop-shadow(0 0 5px var(--primary))}
+@property --shared-orbit {syntax:"<angle>";initial-value:0deg;inherits:false}
+@keyframes shared-orbit{to{--shared-orbit:360deg}}
+.orbit-frame{position:relative;isolation:isolate;border-radius:16px;padding:1px;background:conic-gradient(from var(--shared-orbit),var(--glow-primary),var(--line) 27%,var(--glow-secondary) 52%,var(--line) 77%,var(--glow-primary));animation:shared-orbit var(--orbit-duration) linear infinite var(--orbit-direction)}
+.orbit-frame::before{content:"";position:absolute;inset:-4px;border-radius:inherit;background:inherit;filter:blur(14px);opacity:var(--glow-strength);z-index:-1;pointer-events:none}
+.night-field{position:relative;isolation:isolate;overflow:hidden}
+.night-field input,.night-field textarea{position:relative;z-index:1;caret-color:var(--glow-secondary)}
+.night-light{position:absolute;z-index:0;pointer-events:none;display:none;width:95px;height:2.1em;border-radius:2px;background:radial-gradient(ellipse at 0 50%,var(--glow-secondary),transparent 72%);transform:translateY(-50%);opacity:calc(var(--glow-strength)*.85);filter:blur(5px)}
+.night-light::before{content:"";position:absolute;left:0;top:15%;height:70%;width:2px;background:var(--glow-primary);box-shadow:0 0 8px var(--glow-secondary)}
+.night-field:focus-within .night-light[data-visible=true]{display:block}
+:root[data-glow=off] .night-light,:root[data-glow=off] .orbit-frame::before,:root[data-glow=off] .tuna-search-frame::before{display:none!important}
+@media(prefers-reduced-motion:reduce){.orbit-frame{animation:none}.night-light{filter:none} }
+@media(forced-colors:active){.night-light,.orbit-frame::before,.shared-active::before{display:none!important}.shared-active{outline:1px solid Highlight}}

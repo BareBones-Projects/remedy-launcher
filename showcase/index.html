@@ -3,12 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#090a0a">
+<meta name="theme-color" content="#101010">
 <meta name="description" content="Explore Remedy Launcher, browse BareBones projects, and learn how to manage downloads and install the local alpha.">
 <title>Remedy Launcher — BAREBONES PROJECTS®</title>
 <link rel="icon" href="__MARK__">
 <style>
-:root{color-scheme:dark;--lime:#bcff00;--ink:#090a0a;--fg:#f6f7f3;--grey:#adb2ae;--line:#2c2f2e;--mono:ui-monospace,"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+__SHARED_CSS__
+:root{--lime:var(--primary);--ink:var(--bg);--fg:var(--text);--grey:var(--muted);--mono:ui-monospace,"SFMono-Regular",Consolas,"Liberation Mono",monospace}
 *{box-sizing:border-box}
 body{margin:0;background:var(--ink);color:var(--fg);font:16px/1.55 Inter,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
 ::selection{color:#000;background:var(--lime)}
@@ -36,7 +37,7 @@ nav a:last-child:hover{border-color:var(--lime);color:var(--lime)}
 .intro{width:50%;padding:60px 0}
 .tag,.kicker,.window-tag,.micro{font:11px/1.4 var(--mono);letter-spacing:.105em;text-transform:uppercase}
 .tag,.kicker{color:var(--lime);display:flex;align-items:center;gap:12px}
-.tag:before{content:"";width:7px;height:7px;background:var(--lime);border-radius:50%;box-shadow:0 0 12px #bcff0066}
+.tag:before{content:"";width:7px;height:7px;background:var(--lime);border-radius:50%;box-shadow:0 0 12px #DFFF0066}
 h1{font-size:clamp(77px,8.8vw,147px);font-weight:650;letter-spacing:-.084em;line-height:.89;margin:30px 0 29px -.054em}
 h1 span{display:block;color:#a8ada3}
 .intro p{max-width:440px;font-size:clamp(17px,1.35vw,21px);letter-spacing:-.016em;color:#bec2be;line-height:1.5}
@@ -64,8 +65,8 @@ h2{font-size:clamp(36px,4.2vw,69px);line-height:1.04;letter-spacing:-.066em;font
 .bar img{width:23px}
 .window-tag{font-size:10px;color:#95bde4}
 .demo{padding:26px;min-height:363px}
-.demo input{background:#071323;border:1px solid #315472;padding:13px 16px;border-radius:8px;width:100%;font-size:15px;margin-bottom:14px}
-.demo input::placeholder{color:#99b6cb}
+.demo .orbit-frame{margin-bottom:14px}.demo .night-field{background:var(--panel);border-radius:15px}.demo input{background:transparent;border:0;padding:13px 16px;border-radius:15px;width:100%;font-size:15px;margin:0}
+.demo input::placeholder{color:var(--muted)}
 #matches{height:244px;overflow:auto;scrollbar-width:thin;scrollbar-color:#365a77 #08121f}
 .tile{gap:14px;border-bottom:1px solid #20374a;padding:13px 6px}
 .tile:hover{background:#132d47;color:#b5dcff}
@@ -145,7 +146,7 @@ footer .micro{margin-top:8px}
    <div class="window">
     <div class="bar"><div><img alt="" src="__MARK__">Remedy Launcher</div><span class="window-tag">Web preview</span></div>
     <div class="demo" id="browse">
-     <input type="search" id="search" placeholder="Search projects, tools and themes" aria-label="Search projects">
+     <div class="orbit-frame"><div class="night-field" data-night-field><input type="text" inputmode="search" id="search" placeholder="Search projects, tools and themes" aria-label="Search projects"></div></div>
      <div id="matches"></div>
     </div>
     <div class="demo" id="download" hidden>
@@ -247,7 +248,7 @@ function draw(){
  ctx.setTransform(n/900,0,0,n/900,n/2,n/2);
  const tau=Math.PI*2;
  const haze=ctx.createRadialGradient(0,0,80,0,0,440);
- haze.addColorStop(0,'#bcff0000');haze.addColorStop(.55,'#bcff000d');haze.addColorStop(1,'#bcff0000');
+ haze.addColorStop(0,'#DFFF0000');haze.addColorStop(.55,'#DFFF000d');haze.addColorStop(1,'#DFFF0000');
  ctx.fillStyle=haze;ctx.fillRect(-450,-450,900,900);
  for(let i=0;i<144;i++){
    const f=i/143, w=f*tau;
@@ -257,13 +258,16 @@ function draw(){
      const x=r*Math.cos(a)+46*Math.sin(w+2*a),y=r*Math.sin(a)+30*Math.sin(w-2*a);
      if(!j)ctx.moveTo(x,y);else ctx.lineTo(x,y);
    }
-   ctx.strokeStyle='rgba(188,255,0,'+(.11+.38*Math.pow(Math.sin(w*.5),4))+')';ctx.lineWidth=.94;ctx.stroke();
+   ctx.strokeStyle='rgba(223,255,0,'+(.11+.38*Math.pow(Math.sin(w*.5),4))+')';ctx.lineWidth=.94;ctx.stroke();
  }
  ctx.beginPath();ctx.arc(0,0,407,0,tau);ctx.setLineDash([1,6]);ctx.strokeStyle='#6a725e';ctx.lineWidth=1.1;ctx.stroke();ctx.setLineDash([]);
  for(let i=0;i<72;i++){
-   ctx.rotate(tau/72);ctx.beginPath();ctx.moveTo(0,403);ctx.lineTo(0,i%9===0?421:410);ctx.strokeStyle=i%9===0?'#bcff00':'#444b36';ctx.stroke();
+   ctx.rotate(tau/72);ctx.beginPath();ctx.moveTo(0,403);ctx.lineTo(0,i%9===0?421:410);ctx.strokeStyle=i%9===0?'#DFFF00':'#444b36';ctx.stroke();
  }
 }
 new ResizeObserver(draw).observe(canvas);
+if(typeof document.createElement("canvas").getContext==="function"){
+__NIGHT_LIGHT__
+}
 </script>
 </body></html>

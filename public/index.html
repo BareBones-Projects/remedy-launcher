@@ -1,7 +1,7 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#07111d">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101010">
 <meta name="description" content="Remedy Launcher project catalog and local download manager.">
-<title>Remedy Launcher | BareBones Projects</title><link rel="icon" href="./assets/remedy-mark.svg" type="image/svg+xml"><link rel="stylesheet" href="./style.css"></head>
+<title>Remedy Launcher | BareBones Projects</title><link rel="icon" href="./assets/remedy-mark.svg" type="image/svg+xml"><link rel="stylesheet" href="./themes/shared-ui.css"><link rel="stylesheet" href="./style.css"></head>
 <body>
 <div class="app-window" id="top">
  <aside class="sidebar" aria-label="Launcher navigation">
@@ -11,6 +11,7 @@
    <button type="button" class="nav-item active" data-view="home" aria-current="page"><span class="nav-glyph">⌂</span><span>Home</span></button>
    <button type="button" class="nav-item" data-view="library"><span class="nav-glyph">▦</span><span>Library</span></button>
    <button type="button" class="nav-item" data-view="updates"><span class="nav-glyph">⇩</span><span>Downloads</span></button>
+   <button type="button" class="nav-item" data-view="installed"><span class="nav-glyph">▣</span><span>Installed</span></button>
    <button type="button" class="nav-item" data-view="repositories"><span class="nav-glyph">⬡</span><span>Repositories</span></button>
    <button type="button" class="nav-item" data-view="extensions"><span class="nav-glyph">✣</span><span>Extensions</span></button>
    <button type="button" class="nav-item" data-view="tools"><span class="nav-glyph">⚒</span><span>Tools</span></button>
@@ -21,14 +22,19 @@
  </aside>
  <div class="content-column">
   <header class="topbar">
-   <label class="search-shell" for="globalSearch"><span aria-hidden="true" class="search-icon">⌕</span><input type="search" id="globalSearch" autocomplete="off" placeholder="Search apps, tools, and repositories..." aria-label="Search project catalog"><kbd>Ctrl K</kbd></label>
-   <div class="topbar-actions"><a class="header-link" href="https://github.com/BareBones-Projects/Remedy-Launcher" target="_blank" rel="noopener noreferrer">GitHub ↗</a><button type="button" class="icon-button" id="notifications" aria-label="Release status">♧</button><button type="button" id="login" class="avatar-button" aria-label="Account status">R</button></div>
+   <div class="orbit-frame search-orbit"><label class="search-shell night-field" data-night-field for="globalSearch"><span aria-hidden="true" class="search-icon">⌕</span><input type="text" inputmode="search" id="globalSearch" autocomplete="off" placeholder="Search apps, tools, and repositories..." aria-label="Search project catalog"><kbd>Ctrl K</kbd></label></div>
+   <div class="topbar-actions"><button type="button" class="icon-button" id="themeToggle" aria-label="Switch to light theme" title="Switch theme">◐</button><a class="header-link" href="https://github.com/BareBones-Projects/Remedy-Launcher" target="_blank" rel="noopener noreferrer">GitHub ↗</a><button type="button" class="icon-button" id="notifications" aria-label="Download notifications" aria-expanded="false" aria-controls="downloadPopover">♧</button><button type="button" id="login" class="avatar-button" aria-label="Account status">R</button></div>
   </header>
+  <aside id="downloadPopover" class="shared-surface download-popover" hidden aria-label="Download notifications">
+   <div class="panel-heading"><strong>Downloads</strong><button class="small-button" id="closeDownloads" type="button" aria-label="Close downloads">×</button></div>
+   <div id="notificationRows" aria-live="polite">Connecting to local service…</div>
+   <button class="small-button" id="allDownloads" type="button">View all downloads</button>
+  </aside>
   <main class="app-main">
    <section id="hero" class="hero" aria-labelledby="heroTitle">
     <div class="hero-copy"><img class="hero-mark" src="./assets/remedy-mark.svg" alt=""><div><p class="eyebrow">BAREBONES PROJECTS® · ALPHA</p><h1 id="heroTitle">Remedy Launcher</h1><p>Apps · Repositories · Tools · Extensions</p></div></div>
     <div class="hero-devices" aria-hidden="true"><div class="fake-monitor monitor-one"><i></i><span></span><span></span><span></span></div><div class="fake-monitor monitor-two"><i></i><span></span><span></span></div></div>
-    <div class="hero-dots" aria-hidden="true"><i class="active"></i><i></i><i></i></div>
+
    </section>
    <div class="view-titlebar"><div><p class="eyebrow" id="viewEyebrow">BAREBONES ECOSYSTEM</p><h2 id="viewTitle">Featured projects</h2></div><span id="viewCount" class="view-counter">Repository links only</span></div>
    <p id="notice" class="view-notice" role="status" aria-live="polite">Explore project repositories. Native installation and automatic updates are not yet supported.</p>
@@ -45,9 +51,14 @@
      <a href="https://github.com/BareBones-Projects/remedy-launcher/releases" target="_blank" rel="noopener noreferrer">View releases ↗</a>
     </div>
    </section>
+   <section id="installedPanel" class="shared-surface installed-panel" hidden>
+    <h3>Managed files</h3><p class="subtle">Only verified files staged by Remedy are shown, not all applications on your system. Staging does not execute or install a package.</p>
+    <div id="installedRows" aria-live="polite">Checking the local service…</div>
+    <button type="button" class="small-button" id="refreshInstalled">Refresh inventory</button>
+   </section>
    <section id="workspace" class="workspace-panel"><div class="panel-heading"><div><p class="eyebrow">LOCAL WORKSPACE</p><h2>Folder preview</h2></div><button type="button" class="small-button" id="openFiles">▤ Choose folder</button></div><p class="subtle">Only file names and sizes you select are listed locally. No upload is performed.</p><div id="filelist" class="filelist">No folder selected.</div><input id="folder" type="file" webkitdirectory multiple hidden></section>
    <section id="support" class="support-panel"><div class="panel-heading"><div><p class="eyebrow">HELP DESK</p><h2>Report a problem</h2></div><span class="pill">Private draft</span></div><p class="subtle">Save a copy, review it for sensitive information, then <a class="inline" href="https://github.com/BareBones-Projects/remedy-launcher/issues/new" target="_blank" rel="noopener noreferrer">open a GitHub issue ↗</a>. No details are sent automatically.</p><form id="ticket"><label>Subject<input name="subject" required maxlength="120" placeholder="What needs fixing?"></label><label>Details<textarea name="message" required rows="3" placeholder="Reproduction steps only. Never include passwords or tokens."></textarea></label><button type="submit" class="small-button">Save support draft</button><p id="ticketStatus" role="status"></p></form></section>
-   <section id="settingsPanel" class="settings-panel" hidden><p class="eyebrow">PREFERENCES</p><h2>Display and integrations</h2><div class="settings-row"><span>Appearance</span><strong>Midnight Blue 01 · locked</strong></div><div class="settings-row"><span>Automatic installation</span><strong>Not available</strong></div><div class="settings-row"><span>Account status</span><span id="providers">OAuth providers not configured</span></div></section>
+   <section id="settingsPanel" class="settings-panel" hidden><p class="eyebrow">PREFERENCES</p><h2>Display and integrations</h2><div class="settings-row"><span>Appearance</span><select id="themeSelect" aria-label="Appearance"><option value="dark">Dark</option><option value="light">Light</option></select></div><div class="settings-row"><label for="glowToggle">Night Light and orbit glow</label><input id="glowToggle" type="checkbox" checked></div><div class="settings-row"><span>Automatic installation</span><strong>Not available</strong></div><div class="settings-row"><span>Account status</span><span id="providers">OAuth providers not configured</span></div></section>
    <footer class="footer"><span>BAREBONES PROJECTS® · CULTURE BY CONCEPT<br>© 2026 BareBones Projects®. All rights reserved. Client logos, brand marks, and featured project deliverables remain the property of their respective owners.</span><a href="https://github.com/BareBones-Projects/legal-page" target="_blank" rel="noopener noreferrer">Legal</a></footer>
   </main>
   <button class="download-dock" id="showDownloads" type="button" aria-label="Open download manager">
@@ -59,4 +70,9 @@
   </button>
  </div>
 </div>
-<script type="module" src="./app.js"></script></body></html>
+<dialog id="productDialog" class="product-dialog shared-surface" aria-labelledby="productTitle">
+ <form method="dialog" class="dialog-close"><button type="submit" aria-label="Close product details">×</button></form>
+ <div class="product-cover"><span class="product-orb"></span></div>
+ <div class="product-details"><div id="productIcon" class="app-avatar"></div><h2 id="productTitle"></h2><p id="productDescription"></p><p id="productGroup" class="subtle"></p><div class="product-actions"><a id="productRepo" class="small-button" target="_blank" rel="noopener noreferrer">Source repository ↗</a><a id="productRelease" class="small-button secondary" target="_blank" rel="noopener noreferrer">Releases ↗</a></div><p class="subtle">Release availability depends on the project. No package is run here.</p></div>
+</dialog>
+<script type="module" src="./app.js"></script><script src="./themes/night-light.js" defer></script></body></html>
