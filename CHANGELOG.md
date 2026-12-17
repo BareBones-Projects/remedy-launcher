@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — shared UI review
+- Shared Tuna design tokens, dark/light switch, Night Light, product detail cards, download pop-down and managed inventory.
+- Native installation and system-wide inventory remain pending.
+
 ## 0.11.0-alpha.1 · Review build
 
 - Integrated the final white REMEDY mark in the launcher and standalone website.

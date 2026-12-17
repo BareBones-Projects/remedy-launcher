@@ -1,4 +1,4 @@
-// Remedy Launcher / Midnight Blue 01. Browser UI only, never executes packages.
+// Remedy Launcher / Shared UI. Browser UI only, never executes packages.
 import {connectDownloads} from './transfers.mjs';
 import {catalog} from './catalog-data.js';
 import {filterEntries,groupEntries,viewMeta,repositoryURL} from './catalog-model.mjs';
@@ -19,7 +19,7 @@ function icon(kind){
  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('class','fallback-icon');svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('fill','none');svg.setAttribute('stroke','currentColor');svg.setAttribute('stroke-width','1.8');svg.setAttribute('stroke-linecap','round');svg.setAttribute('stroke-linejoin','round');svg.innerHTML=iconPaths[kind]||iconPaths.cube;return svg;
 }
 function makeCard(item){
- const link=document.createElement('a');link.className='catalog-card';link.href=item.url;link.target='_blank';link.rel='noopener noreferrer';link.setAttribute('aria-label','View '+item.name+' repository on GitHub');
+ const link=document.createElement('button');link.type='button';link.className='catalog-card';link.setAttribute('aria-label','View '+item.name+' details');
  const header=document.createElement('div');header.className='catalog-card-top';
  const tile=document.createElement('span');tile.className='app-avatar';
  const slug=item.slug.toLowerCase();
@@ -31,19 +31,46 @@ function makeCard(item){
  const footer=document.createElement('span');footer.className='card-footer';
  const status=document.createElement('span');status.className='card-status';status.textContent='● Repository';
  const action=document.createElement('span');action.className='card-action';action.textContent='View project ↗';footer.append(status,action);
- link.append(header,footer);return link;
+ link.append(header,footer);link.addEventListener('click',()=>openProduct(item,kind));return link;
 }
+function openProduct(item,kind){
+ const dialog=el('productDialog'),tile=el('productIcon');
+ tile.replaceChildren(icon(kind));el('productTitle').textContent=item.name;
+ el('productDescription').textContent=item.description;el('productGroup').textContent=item.group;
+ el('productRepo').href=item.url;el('productRelease').href=item.url+'/releases';
+ dialog.showModal();
+}
+const preferences={theme:'dark',glow:true};
+try{const saved=JSON.parse(localStorage.getItem('remedy-appearance')||'{}');preferences.theme=saved.theme==='light'?'light':'dark';preferences.glow=saved.glow!==false}catch{}
+function applyTheme(){
+ document.documentElement.dataset.theme=preferences.theme;document.documentElement.dataset.glow=preferences.glow?'on':'off';
+ el('themeSelect').value=preferences.theme;el('glowToggle').checked=preferences.glow;
+ el('themeToggle').setAttribute('aria-label','Switch to '+(preferences.theme==='dark'?'light':'dark')+' theme');
+ try{localStorage.setItem('remedy-appearance',JSON.stringify(preferences))}catch{}
+}
+el('themeToggle').addEventListener('click',()=>{preferences.theme=preferences.theme==='dark'?'light':'dark';applyTheme()});
+el('themeSelect').addEventListener('change',()=>{preferences.theme=el('themeSelect').value;applyTheme()});
+el('glowToggle').addEventListener('change',()=>{preferences.glow=el('glowToggle').checked;applyTheme()});
+applyTheme();
+const popover=el('downloadPopover');
+document.addEventListener('remedy-download-start',()=>{if(view!=='updates'){popover.hidden=false;el('notifications').setAttribute('aria-expanded','true')}});
+function toggleDownloads(open){popover.hidden=!open;el('notifications').setAttribute('aria-expanded',String(open));if(open)refreshDownloads()}
+el('closeDownloads').onclick=()=>{toggleDownloads(false);el('notifications').focus()};
+el('allDownloads').onclick=()=>{toggleDownloads(false);setView('updates')};
+el('refreshInstalled').onclick=refreshDownloads;
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!popover.hidden){toggleDownloads(false);el('notifications').focus()}});
+const hero=el('hero');hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();hero.style.setProperty('--orb-x',((e.clientX-r.left)/r.width-.5)*24+'px');hero.style.setProperty('--orb-y',((e.clientY-r.top)/r.height-.5)*24+'px')});hero.addEventListener('pointerleave',()=>{hero.style.setProperty('--orb-x','0px');hero.style.setProperty('--orb-y','0px')});
 function render(){
  const meta=viewMeta(view),results=filterEntries(catalog,{view,search:search.value});
  el('viewTitle').textContent=search.value.trim()?'Search · '+meta.title:meta.title;
  el('viewEyebrow').textContent=meta.eyebrow;el('notice').textContent=meta.notice;
  el('viewCount').textContent=results.length+' repository link'+(results.length===1?'':'s');
- root.hidden=['updates','settings'].includes(view);
+ root.hidden=['updates','settings','installed'].includes(view);
  el('viewCount').hidden=root.hidden;
- el('downloadPanel').hidden=view!=='updates';
+ el('downloadPanel').hidden=view!=='updates';el('installedPanel').hidden=view!=='installed';
  root.replaceChildren();
  if(!results.length){
-  const empty=document.createElement('div');empty.className='empty-result';empty.textContent=view==='updates'||view==='settings'?meta.notice:'No matching projects. Search again or open Library.';root.append(empty);
+  const empty=document.createElement('div');empty.className='empty-result';empty.textContent=['updates','settings','installed'].includes(view)?meta.notice:'No matching projects. Search again or open Library.';root.append(empty);
  }else{
   for(const group of groupEntries(results)){
    const section=document.createElement('section');section.className='catalog-section';section.setAttribute('aria-label',group.name);
@@ -54,24 +81,24 @@ function render(){
    const free=document.createElement('a');free.className='free-tools';free.href=repositoryURL('BareTools');free.target='_blank';free.rel='noopener noreferrer';free.textContent='◫   Explore free tools · BareTools   ↗';root.append(free);
   }
  }
- el('hero').hidden=!['home','library'].includes(view);
- el('workspace').hidden=['settings','updates'].includes(view);
- el('support').hidden=['settings','updates'].includes(view);
+ el('hero').hidden=view!=='home';
+ el('workspace').hidden=['settings','updates','installed'].includes(view);
+ el('support').hidden=['settings','updates','installed'].includes(view);
  el('settingsPanel').hidden=view!=='settings';
 }
 function setView(next){
  view=next;
- if(view==='updates')refreshDownloads();
+ if(['updates','installed'].includes(view))refreshDownloads();
  window.scrollTo(0,0);
- document.querySelectorAll('.nav-item').forEach(b=>{let active=b.dataset.view===view;b.classList.toggle('active',active);if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+ document.querySelectorAll('.nav-item').forEach(b=>{let active=b.dataset.view===view;b.classList.toggle('active',active);b.classList.toggle('shared-active',active);if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
  render();
 }
 document.querySelectorAll('.nav-item').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.view)));
-search.addEventListener('input',()=>{if(view==='updates'||view==='settings')setView('library');else render()});
+search.addEventListener('input',()=>{if(['updates','settings','installed'].includes(view))setView('library');else render()});
 el('showDownloads').addEventListener('click',()=>{setView('updates');el('refreshQueue').focus()});
 for(const button of document.querySelectorAll('.nav-item'))button.setAttribute('aria-label',button.lastElementChild.textContent);
 document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();search.focus();search.select()}else if(e.key==='Escape'&&document.activeElement===search){search.value='';search.blur();render()}});
-el('notifications').addEventListener('click',()=>setView('updates'));
+el('notifications').addEventListener('click',()=>toggleDownloads(popover.hidden));
 el('login').addEventListener('click',()=>setView('settings'));
 const folder=el('folder');el('openFiles').addEventListener('click',()=>folder.click());
 folder.addEventListener('change',()=>{const list=el('filelist');list.replaceChildren();for(const f of folder.files){const row=document.createElement('div');row.className='file';row.textContent=(f.webkitRelativePath||f.name)+' · '+Math.ceil(f.size/1024)+' KB';list.append(row)}if(!folder.files.length)list.textContent='No files selected.'});
@@ -87,4 +114,4 @@ el('ticket').addEventListener('submit',e=>{
  setTimeout(()=>URL.revokeObjectURL(a.href),1000);
  el('ticketStatus').textContent='Draft prepared locally. No ticket was sent.';
 });
-render();
+setView('home');
