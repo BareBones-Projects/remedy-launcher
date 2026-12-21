@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Remedy Launcher
+Comment=Local BareBones project catalog and download manager
+Exec=remedy-desktop
+Icon=remedy-launcher
+Terminal=true
+Categories=Utility;

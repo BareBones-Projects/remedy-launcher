@@ -5,12 +5,13 @@
   "description": "Remedy Launcher with local API, download queue and signed managed installs",
   "bin": {
     "remedy-launcher": "src/cli.js",
-    "remedy-manage": "src/manage-cli.js"
+    "remedy-manage": "src/manage-cli.js",
+    "remedy-desktop": "scripts/remedy-desktop.cjs"
   },
   "scripts": {
     "start": "node src/cli.js",
     "manage": "node src/manage-cli.js",
-    "check": "node --check src/cli.js && node --check src/manifest.js && node --check src/signed-install.js && node --check src/manage-cli.js && node --check public/app.js && node --check public/catalog-data.js && node --check public/catalog-model.mjs && node --check scripts/preview-server.cjs && node --check src/native-target.js && node --check src/api.js && node --check src/downloads.js && node --check public/transfers.mjs && node --check scripts/showcase.cjs && node --check public/themes/night-light.js",
+    "check": "node --check src/cli.js && node --check src/manifest.js && node --check src/signed-install.js && node --check src/manage-cli.js && node --check public/app.js && node --check public/catalog-data.js && node --check public/catalog-model.mjs && node --check scripts/preview-server.cjs && node --check src/native-target.js && node --check src/api.js && node --check src/downloads.js && node --check public/transfers.mjs && node --check scripts/showcase.cjs && node --check scripts/remedy-desktop.cjs",
     "test": "node --test",
     "preview": "node scripts/preview-server.cjs",
     "showcase": "node scripts/showcase.cjs"
@@ -30,6 +31,7 @@
     "INSTALLATION.md",
     "SECURITY.md",
     "scripts/",
-    "showcase/"
+    "showcase/",
+    "packaging/"
   ]
 }
