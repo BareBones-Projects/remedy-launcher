@@ -103,3 +103,8 @@ progress::-webkit-progress-bar{background:var(--surface)}progress::-webkit-progr
 @media(prefers-reduced-motion:reduce){.hero-orb{transform:none}}
 .nav-item.active{border-color:var(--line)}
 .nav-item.active::before{box-shadow:0 0 12px var(--primary)}
+
+/* Official Remedy vector mark uses the existing catalog icon dimensions. */
+.app-avatar.tile-remedy img{width:32px;height:32px;object-fit:contain}
+.catalog-section:first-child .app-avatar.tile-remedy img{width:42px;height:42px}
+.product-icon img.fallback-icon{width:40px;height:40px;object-fit:contain}
