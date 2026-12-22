@@ -10,7 +10,7 @@ Open `dist/remedy-launcher/index.html` directly. The generator embeds the origin
 
 For integration, copy the generated `remedy-launcher` directory into the complete site publish folder. Include a link such as `<a href="/remedy-launcher/">Remedy Launcher</a>` in the Tools directory. Review the full site in a draft deployment. A manual upload of only this subdirectory would replace other pages.
 
-Check both mobile and desktop layouts. Search for Tuna, export the JSON catalog and expand the help entries. Before publishing, make sure the clone command points at the branch containing this build. The public page has no installer download, support form submission or access to a visitor’s local launcher.
+Check both mobile and desktop layouts. Search for Remedy Browser, export the JSON catalog and expand the help entries. Before publishing, make sure the clone command points at the branch containing this build. The public page has no installer download, support form submission or access to a visitor’s local launcher.
 
 BAREBONES PROJECTS® · CULTURE BY CONCEPT
 

@@ -1,7 +1,7 @@
 // This catalog mirrors config/ecosystem.json. It contains navigation links, not installers.
 import {repositoryURL} from './catalog-model.mjs';
 const records=[
-['Browse & Extensions','Tuna Browser','Tuna-Browser','Browse the web with Tuna'],
+['Browse & Extensions','Remedy Browser','remedy-browser','Browse the web with Remedy Browser'],
 ['Browse & Extensions','Dark Search Extension','dark-search-extention','Search companion extension'],
 ['Browse & Extensions','TruthMeta','TruthMeta','Metadata and verification tools'],
 ['BareBones Tools & Services','BareGreyscale UV Wrapper','BareGreyscale-UV-Wrapper','UV workflow utilities'],

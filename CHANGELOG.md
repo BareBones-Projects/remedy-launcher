@@ -1,7 +1,10 @@
+## Unreleased — Remedy Browser migration
+- Catalog and release lookups target the renamed repository. Accept exact legacy signed manifests and bridge contract during transition.
+
 # Changelog
 
 ## Unreleased — shared UI review
-- Shared Tuna design tokens, dark/light switch, Night Light, product detail cards, download pop-down and managed inventory.
+- Shared Remedy Browser design tokens, dark/light switch, Night Light, product detail cards, download pop-down and managed inventory.
 - Native installation and system-wide inventory remain pending.
 
 ## 0.11.0-alpha.1 · Review build
@@ -22,3 +25,5 @@
 - No native distributable has been declared verified.
 
 BareBones Projects, Designed by: Justin Levesque-Welsch.
+
+Remedy Browser v0.11.0 uses the canonical `remedybrowser://` launch protocol and `remedy-browser://` local pages. Public preview still does not install or execute software. Native and authenticated private-repository release retrieval require review.

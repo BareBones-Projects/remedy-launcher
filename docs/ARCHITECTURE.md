@@ -4,7 +4,7 @@ The Node service binds to numeric IPv4 loopback. The public showcase works separ
 
 | Component | Responsibility |
 | --- | --- |
-| `src/cli.js` and `src/manifest.js` | Report status, inspect release metadata, validate the Tuna Browser bridge and start the local service. |
+| `src/cli.js` and `src/manifest.js` | Report status, inspect release metadata, validate the Remedy Browser bridge and start the local service. |
 | `src/native-target.js` | Resolve platform package format where supported. This does not check release availability. |
 | `scripts/preview-server.cjs` | Serve local assets from `public/` and route the versioned API. |
 | `src/api.js` and [OpenAPI](../api/openapi.yaml) | Return catalog, platform, session, transfer and installation data. Validate browser actions. |

@@ -1,7 +1,7 @@
-# Remedy Launcher | shared Tuna visual system
+# Remedy Launcher | shared Remedy Browser visual system
 Description: Current approved visual direction and implementation notes.
 
-The December nine-reference review supersedes Midnight Blue 01. Keep the approved Remedy logo. The new system is shared with Tuna: `public/themes/shared-ui.css` and `night-light.js`. The launcher-specific layout is `public/style.css`; product catalog and local-service interactions remain independent.
+The December nine-reference review supersedes Midnight Blue 01. Keep the approved Remedy logo. The new system is shared with Browser: `public/themes/shared-ui.css` and `night-light.js`. The launcher-specific layout is `public/style.css`; product catalog and local-service interactions remain independent.
 
 - Dark #101010 / #191919 / #262626; light #FAFAFA / #FFFFFF / #E5E5E5. Neon #DFFF00 is the brand glow, not the whole page.
 - Sidebar uses a slim active marker and icon glow. Non-home views use the shared directional depth; homepage hero reacts subtly to the cursor.

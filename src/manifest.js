@@ -1,8 +1,8 @@
 'use strict';
-const BROWSER_REPO='BareBones-Projects/Tuna-Browser';
+const BROWSER_REPO='BareBones-Projects/remedy-browser';
 const LAUNCHER_REPO='BareBones-Projects/remedy-launcher';
 const API_BASE='https://api.github.com/repos/';
-const BROWSER_BRIDGE_MANIFEST='https://raw.githubusercontent.com/BareBones-Projects/Tuna-Browser/main/launcher/bridge-manifest.json';
+const BROWSER_BRIDGE_MANIFEST='https://raw.githubusercontent.com/BareBones-Projects/remedy-browser/main/launcher/bridge-manifest.json';
 function selectPlatform(platform=process.platform,arch=process.arch){
   if(!['x64','arm64'].includes(arch)) throw new Error('Unsupported architecture');
   if(platform==='win32') return {os:'windows',arch,extensions:['.exe']};
@@ -15,9 +15,10 @@ function releasesEndpoint(repo=BROWSER_REPO){
   return API_BASE+repo+'/releases';
 }
 function validateBrowserBridge(manifest){
-  if(!manifest||manifest.schema!==1||manifest.product!=='Tuna Browser'||manifest.launcher!=='Remedy Launcher'||manifest.protocol!=='tunabrowser://') throw new Error('Unsupported browser bridge manifest');
+  if(!manifest||manifest.schema!==1||!((manifest.product==='Remedy Browser'&&manifest.protocol==='remedybrowser://')||(manifest.product==='Tuna Browser'&&manifest.protocol==='tunabrowser://'))||manifest.launcher!=='Remedy Launcher') throw new Error('Unsupported browser bridge manifest');
   if(!Array.isArray(manifest.args)||!manifest.args.includes('--launcher-ping')||!manifest.args.includes('--launcher-open <https-url>')) throw new Error('Unsupported browser launch arguments');
-  if(!Array.isArray(manifest.permissions)||!manifest.permissions.includes('launch')||!manifest.permissions.includes('open_http_https')) throw new Error('Unsupported browser bridge permissions');
+  if(!Array.isArray(manifest.permissions)||!manifest.permissions.includes('launch')||!(manifest.product==='Remedy Browser'?manifest.permissions.includes('open_https'):manifest.permissions.includes('open_http_https'))) throw new Error('Unsupported browser bridge permissions');
+  if(manifest.permissions.some(p=>!['launch',manifest.product==='Remedy Browser'?'open_https':'open_http_https'].includes(p)))throw new Error('Unsupported browser bridge permissions');
   return Object.freeze({product:manifest.product,protocol:manifest.protocol,args:Object.freeze([...manifest.args]),permissions:Object.freeze([...manifest.permissions])});
 }
 async function fetchBrowserBridge(fetchImpl=globalThis.fetch){

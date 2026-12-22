@@ -31,6 +31,6 @@ For user-scoped managed files, verify signature, target and entire artifact befo
 - Define pinned production trust root and key revocation; test forged manifests, replay/downgrade and TOCTOU threats.
 - Signed Windows EXE, macOS notarized package, and Linux AppImage/DEB builds.
 - Real clean-VM package install/uninstall and rollback tests, including OS permission prompts.
-- End-to-end functional Tuna Browser integration and explicit UX permissions.
+- End-to-end functional Remedy Browser integration and explicit UX permissions.
 - Security review and CI evidence before promoting this foundation beyond alpha.
 BareBones Projects, Designed by: Justin Levesque-Welsch.

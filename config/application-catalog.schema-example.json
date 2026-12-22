@@ -2,9 +2,9 @@
   "schema_version": "0.1-draft",
   "applications": [
     {
-      "id": "tuna-browser",
-      "display_name": "Tuna Browser",
-      "source_repository": "jus7inbones/BonesBrowser",
+      "id": "remedy-browser",
+      "display_name": "Remedy Browser",
+      "source_repository": "BareBones-Projects/remedy-browser",
       "channel": "unverified",
       "installer_url": null,
       "sha256": null,
