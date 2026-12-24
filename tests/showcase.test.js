@@ -49,7 +49,7 @@ test('showcase searches and exports real catalog data without a server', async (
     ResizeObserver: class {observe() {}}, setTimeout() {}
   });
   assert.deepEqual(ids.get('matches').children.map(x=>x.href),catalog.items.map(x=>x.url));
-  ids.get('search').value = ' tUnA ';
+  ids.get('search').value = ' rEmEdY bRoWsEr ';
   ids.get('search').oninput();
   assert.equal(ids.get('matches').children.length,1);
   buttons[1].onclick();

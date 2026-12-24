@@ -23,7 +23,7 @@ Validate manifest trust, hashes/signatures, atomic rollback and opt-in downloads
 - Avoid documenting proposed behavior as shipped; reference passing CI/job links before calling a feature verified.
 
 ## Related project conversation topics (context, not source files)
-Tuna Browser & Remedy Launcher.
+Remedy Browser & Remedy Launcher.
 
 ## Alpha acceptance checklist
 - [ ] Fresh checkout installs/builds following README.

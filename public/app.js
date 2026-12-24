@@ -16,6 +16,7 @@ palette:'<path d="M12 3a9 9 0 1 0 0 18h2a2 2 0 0 0 1-4c-2-1 0-3 2-3h2a3 3 0 0 0 
 puzzle:'<path d="M9 3h3c0 3 4 3 4 0h5v7c-3-1-5 3-2 4 1 0 2 0 2-1v8H3v-7c3 1 5-3 2-4V3h6Z"/>'
 };
 function icon(kind){
+ if(kind==='remedy'){const img=document.createElement('img');img.className='fallback-icon';img.src='assets/remedy-mark.svg';img.alt='';return img;}
  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('class','fallback-icon');svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('fill','none');svg.setAttribute('stroke','currentColor');svg.setAttribute('stroke-width','1.8');svg.setAttribute('stroke-linecap','round');svg.setAttribute('stroke-linejoin','round');svg.innerHTML=iconPaths[kind]||iconPaths.cube;return svg;
 }
 function makeCard(item){
@@ -23,7 +24,7 @@ function makeCard(item){
  const header=document.createElement('div');header.className='catalog-card-top';
  const tile=document.createElement('span');tile.className='app-avatar';
  const slug=item.slug.toLowerCase();
- const kind=slug.includes('tuna')?'fish':slug.includes('search')?'search':slug.includes('truth')?'layers':slug.includes('theme')?'palette':slug.includes('plugin')?'puzzle':slug.includes('mark')?'layers':slug.includes('kit')?'tool':'cube';
+ const kind=slug==='remedy-browser'?'remedy':slug.includes('search')?'search':slug.includes('truth')?'layers':slug.includes('theme')?'palette':slug.includes('plugin')?'puzzle':slug.includes('mark')?'layers':slug.includes('kit')?'tool':'cube';
  tile.classList.add('tile-'+kind);tile.append(icon(kind));
  const detail=document.createElement('span');detail.className='catalog-card-details';
  const title=document.createElement('strong');title.textContent=item.name;

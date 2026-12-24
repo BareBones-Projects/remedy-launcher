@@ -19,7 +19,7 @@ Open [Remedy Launcher](http://127.0.0.1:8765/) and choose **Downloads → Projec
 
 ## What you can do
 
-- **Appearance and catalog:** dark/light shared Tuna theme, neon selected icons and Night Light; open product details for source and release links.
+- **Appearance and catalog:** dark/light shared Remedy Browser theme, neon selected icons and Night Light; open product details for source and release links.
 - **Installed:** view the active/previous Remedy-managed staged file, not an OS-wide inventory.
 
 - **Downloads** shows actual bytes, a SHA-256 check, and actions for queueing, pausing, resuming, cancelling, retrying and saving. The catalog, setup guide and OpenAPI definition work offline.
@@ -30,7 +30,7 @@ Open [Remedy Launcher](http://127.0.0.1:8765/) and choose **Downloads → Projec
 
 ## Documentation
 
-- [Shared Tuna / Remedy visual theme and UI acceptance](docs/UI_THEME.md)
+- [Shared Remedy Browser / Remedy visual theme and UI acceptance](docs/UI_THEME.md)
 - [Nine-reference review and outstanding work](docs/UI_REFERENCE_REVIEW.md)
 - [Architecture and directory map](docs/ARCHITECTURE.md)
 - [Installation, permissions and usage](INSTALLATION.md)
@@ -45,7 +45,7 @@ Open [Remedy Launcher](http://127.0.0.1:8765/) and choose **Downloads → Projec
 
 ## Ecosystem directory
 
-The launcher preview groups repository image cards into **Browse & Extensions**, **BareBones Tools & Services**, **BareBones Themes** and **Plugins**. Cards open product details with links to the respective GitHub repository and releases. The directory includes [Tuna Browser](https://github.com/BareBones-Projects/Tuna-Browser), [Dark Search Extension](https://github.com/BareBones-Projects/dark-search-extention), [TruthMeta](https://github.com/BareBones-Projects/TruthMeta), and other BareBones projects. [BareTools](https://github.com/BareBones-Projects/BareTools) is the free-tools destination. Entries are links, not trust endorsements or installation commands.
+The launcher preview groups repository image cards into **Browse & Extensions**, **BareBones Tools & Services**, **BareBones Themes** and **Plugins**. Cards open product details with links to the respective GitHub repository and releases. The directory includes [Remedy Browser](https://github.com/BareBones-Projects/remedy-browser), [Dark Search Extension](https://github.com/BareBones-Projects/dark-search-extention), [TruthMeta](https://github.com/BareBones-Projects/TruthMeta), and other BareBones projects. [BareTools](https://github.com/BareBones-Projects/BareTools) is the free-tools destination. Entries are links, not trust endorsements or installation commands.
 
 ## Security and privacy
 
